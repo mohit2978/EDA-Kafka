@@ -1,0 +1,148 @@
+<svg viewBox="0 0 760 693" width="760" height="693" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow-white" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#d4d4d4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-gray" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#8c8c8c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-gold" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#d4a024" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-lavender" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#9c8cb9" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#4b9ce2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-peach" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#d4a68a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#9ec47c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#9b6dd7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="760" height="693" fill="#1e1e1e"/>
+
+  <!-- Participant Boxes -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#f3f4f6" text-anchor="middle">
+    <rect x="20" y="19" width="46" height="23" fill="#1e1e1e" stroke="#d4d4d4" stroke-width="1.2"/>
+    <text x="43" y="35">User</text>
+
+    <rect x="102" y="21" width="88" height="22" fill="#1e1e1e" stroke="#d4d4d4" stroke-width="1.2"/>
+    <text x="146" y="36">OrderService</text>
+
+    <rect x="222" y="19" width="92" height="23" fill="#1e1e1e" stroke="#d4d4d4" stroke-width="1.2"/>
+    <text x="268" y="35">Event Router</text>
+
+    <rect x="338" y="19" width="102" height="22" fill="#1e1e1e" stroke="#d4d4d4" stroke-width="1.2"/>
+    <text x="389" y="34">PaymentService</text>
+
+    <rect x="460" y="18" width="112" height="22" fill="#1e1e1e" stroke="#d4d4d4" stroke-width="1.2"/>
+    <text x="516" y="33">InventoryService</text>
+
+    <rect x="588" y="18" width="122" height="22" fill="#1e1e1e" stroke="#d4d4d4" stroke-width="1.2"/>
+    <text x="649" y="33">NotificationService</text>
+  </g>
+
+  <!-- Lifelines -->
+  <g stroke="#d4d4d4" stroke-width="1.1">
+    <line x1="42" y1="42" x2="42" y2="682"/>
+    <line x1="145" y1="43" x2="145" y2="683"/>
+    <line x1="268" y1="42" x2="268" y2="683"/>
+    <line x1="389" y1="41" x2="389" y2="684"/>
+    <line x1="516" y1="40" x2="516" y2="685"/>
+    <line x1="649" y1="40" x2="649" y2="686"/>
+  </g>
+
+  <!-- Group 1: (Real time Processing) -->
+  <rect x="28" y="49" width="498" height="184" fill="none" stroke="#e05d5d" stroke-width="1.6"/>
+  <rect x="220" y="49" width="129" height="19" fill="#1e1e1e" stroke="#e05d5d" stroke-width="1.6"/>
+  <text x="284.5" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#f3f4f6" text-anchor="middle">(Real time Processing)</text>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" paint-order="stroke" stroke="#1e1e1e" stroke-width="3">
+    <!-- Place order -->
+    <text x="64" y="76" fill="#b5d99c">Place order</text>
+    <line x1="42" y1="81" x2="143" y2="81" stroke="#d4d4d4" stroke-width="1.1" marker-end="url(#arrow-white)"/>
+
+    <!-- Check Real time Inventory -->
+    <text x="149" y="100" fill="#facc15">Check Real time Inventory</text>
+    <line x1="145" y1="104" x2="514" y2="104" stroke="#d4a024" stroke-width="1.2" marker-end="url(#arrow-gold)"/>
+    <line x1="516" y1="116" x2="147" y2="116" stroke="#8c8c8c" stroke-width="1.1" marker-end="url(#arrow-gray)"/>
+
+    <!-- Save Order self-loop -->
+    <path d="M 145,136 L 172,136 L 172,159 L 147,159" fill="none" stroke="#9c8cb9" stroke-width="1.2" marker-end="url(#arrow-lavender)"/>
+    <text x="215" y="146" fill="#b9a9d9" text-anchor="middle">Save Order</text>
+    <text x="215" y="158" fill="#b9a9d9" text-anchor="middle">(status = PENDING)</text>
+
+    <!-- Publish: OrderCreated -->
+    <text x="159" y="190" fill="#7ec8ff">Publish: OrderCreated</text>
+    <line x1="145" y1="194" x2="266" y2="194" stroke="#4b9ce2" stroke-width="1.2" marker-end="url(#arrow-blue)"/>
+
+    <!-- Order Accepted -->
+    <text x="58" y="218" fill="#b5d99c">Order Accepted</text>
+    <line x1="145" y1="222" x2="44" y2="222" stroke="#8c8c8c" stroke-width="1.1" marker-end="url(#arrow-gray)"/>
+  </g>
+
+  <!-- Group 2: Async & Parallel Processing -->
+  <rect x="250" y="262" width="352" height="224" fill="none" stroke="#6ea832" stroke-width="1.6"/>
+  <rect x="335" y="265" width="146" height="17" fill="#1e1e1e" stroke="#6ea832" stroke-width="1.4"/>
+  <text x="408" y="277" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#f3f4f6" text-anchor="middle">Async &amp; Parallel Processing</text>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" paint-order="stroke" stroke="#1e1e1e" stroke-width="3">
+    <!-- Push OrderCreated Event -> PaymentService -->
+    <text x="273" y="303" fill="#e5b95c">Push OrderCreated Event</text>
+    <line x1="268" y1="307" x2="387" y2="307" stroke="#d4d4d4" stroke-width="1.1" marker-end="url(#arrow-white)"/>
+
+    <!-- Push OrderCreated Event -> InventoryService -->
+    <text x="273" y="335" fill="#f5d0b5">Push OrderCreated Event</text>
+    <line x1="268" y1="339" x2="514" y2="339" stroke="#d4d4d4" stroke-width="1.1" marker-end="url(#arrow-white)"/>
+
+    <!-- Process Payment self-loop -->
+    <path d="M 389,371 L 414,371 L 414,400 L 391,400" fill="none" stroke="#d4a024" stroke-width="1.2" marker-end="url(#arrow-gold)"/>
+    <text x="420" y="389" fill="#eab308">Process Payment</text>
+
+    <!-- Reserve Inventory self-loop -->
+    <path d="M 516,374 L 541,374 L 541,403 L 518,403" fill="none" stroke="#d4a68a" stroke-width="1.2" marker-end="url(#arrow-peach)"/>
+    <text x="546" y="386" fill="#f0b898">Reserve</text>
+    <text x="546" y="399" fill="#f0b898">Inventory</text>
+
+    <!-- Publish: PaymentSuccess -->
+    <text x="276" y="435" fill="#eab308">Publish: PaymentSuccess</text>
+    <line x1="389" y1="439" x2="270" y2="439" stroke="#d4d4d4" stroke-width="1.1" marker-end="url(#arrow-white)"/>
+
+    <!-- Publish: ReservationSuccess -->
+    <text x="405" y="462" fill="#f0b898">Publish: ReservationSuccess</text>
+    <line x1="598" y1="467" x2="270" y2="467" stroke="#d4d4d4" stroke-width="1.1" marker-end="url(#arrow-white)"/>
+  </g>
+
+  <!-- Group 3: Async Processing -->
+  <rect x="100" y="511" width="582" height="164" fill="none" stroke="#4b9ce2" stroke-width="1.6"/>
+  <rect x="345" y="513" width="140" height="18" fill="#1e1e1e" stroke="#4b9ce2" stroke-width="1.6"/>
+  <text x="415" y="526" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#f3f4f6" text-anchor="middle">Async Processing</text>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" paint-order="stroke" stroke="#1e1e1e" stroke-width="3">
+    <!-- Push PaymentSuccess Event -> NotificationService -->
+    <text x="270" y="575" fill="#b388eb">Push PaymentSuccess Event</text>
+    <line x1="268" y1="580" x2="647" y2="580" stroke="#d4d4d4" stroke-width="1.1" marker-end="url(#arrow-white)"/>
+
+    <!-- Push PaymentSuccess Event -> OrderService -->
+    <text x="148" y="604" fill="#b5d99c">Push PaymentSuccess Event</text>
+    <line x1="268" y1="610" x2="147" y2="610" stroke="#d4d4d4" stroke-width="1.1" marker-end="url(#arrow-white)"/>
+
+    <!-- Update Order self-loop -->
+    <path d="M 145,637 L 170,637 L 170,661 L 147,661" fill="none" stroke="#9ec47c" stroke-width="1.2" marker-end="url(#arrow-green)"/>
+    <text x="218" y="643" fill="#b5d99c" text-anchor="middle">Update Order</text>
+    <text x="218" y="655" fill="#b5d99c" text-anchor="middle">(status = Completed)</text>
+
+    <!-- Send email and SMS self-loop -->
+    <path d="M 649,606 L 672,606 L 672,633 L 651,633" fill="none" stroke="#9b6dd7" stroke-width="1.2" marker-end="url(#arrow-purple)"/>
+    <text x="719" y="617" fill="#b388eb" text-anchor="middle">Send email and</text>
+    <text x="719" y="629" fill="#b388eb" text-anchor="middle">SMS</text>
+  </g>
+</svg>

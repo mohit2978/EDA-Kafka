@@ -1,0 +1,50 @@
+<svg viewBox="0 0 705 311" width="705" height="311" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow-white" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 8,4 L 1,7" fill="none" stroke="#d4d4d4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="705" height="311" fill="#1e1e1e"/>
+
+  <!-- Participant Boxes -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" fill="#f3f4f6" text-anchor="middle">
+    <rect x="18" y="14" width="114" height="35" fill="#1e1e1e" stroke="#d4d4d4" stroke-width="1.3"/>
+    <text x="75" y="38">Producer</text>
+
+    <rect x="198" y="12" width="114" height="35" fill="#1e1e1e" stroke="#d4d4d4" stroke-width="1.3"/>
+    <text x="255" y="36">Broker</text>
+
+    <rect x="392" y="11" width="115" height="35" fill="#1e1e1e" stroke="#d4d4d4" stroke-width="1.3"/>
+    <text x="449.5" y="35">Consumer</text>
+  </g>
+
+  <!-- Lifelines -->
+  <g stroke="#d4d4d4" stroke-width="1.3">
+    <line x1="69" y1="49" x2="69" y2="297"/>
+    <line x1="257" y1="47" x2="257" y2="293"/>
+    <line x1="451" y1="46" x2="451" y2="282"/>
+  </g>
+
+  <!-- Sequence Messages -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#f3f4f6">
+    <!-- Publish Message -->
+    <text x="102" y="107">Publish Message</text>
+    <line x1="69" y1="114" x2="255" y2="114" stroke="#d4d4d4" stroke-width="1.3" marker-end="url(#arrow-white)"/>
+
+    <!-- Push Messages (Immediately) -->
+    <text x="305" y="133">Push Messages</text>
+    <text x="305" y="151">(Immediately)</text>
+    <line x1="259" y1="163" x2="449" y2="163" stroke="#d4d4d4" stroke-width="1.3" marker-end="url(#arrow-white)"/>
+    <line x1="259" y1="196" x2="449" y2="196" stroke="#d4d4d4" stroke-width="1.3" marker-end="url(#arrow-white)"/>
+    <line x1="259" y1="227" x2="449" y2="227" stroke="#d4d4d4" stroke-width="1.3" marker-end="url(#arrow-white)"/>
+  </g>
+
+  <!-- Red Warning Notes -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#e06c65">
+    <text x="480" y="167">Consumer must handle</text>
+    <text x="480" y="185">Whatever rate broker sends</text>
+    <text x="473" y="260">Consumer can get overwhelmed</text>
+  </g>
+</svg>

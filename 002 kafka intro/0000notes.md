@@ -1,7 +1,5 @@
-![alt text](image-6.png)
 
-
-**"Distributed event streaming platform that allows us to publish, store, and subscribe to events"**
+**"Kafka is Distributed event streaming platform that allows us to publish, store, and subscribe to events"**
 
 ### Word by word
 
@@ -14,7 +12,6 @@
 **Platform** — it's not just a queue library. It's a full system with brokers, topics, partitions, consumer groups, replication, and APIs all built in and managed together.
 
 
-![alt text](image-7.png)
 
 
 
@@ -34,7 +31,7 @@
 
 **Partition** — a topic is split into partitions, each an independent ordered log. This is what enables parallelism. Events with the same key always go to the same partition, guaranteeing order for that key. A topic can have many partitions. Events are stored on disk in partitions so this is actually where events are stored.
 
-![alt text](image-9.png)
+
 
 ![alt text](image-10.png)
 
@@ -46,10 +43,23 @@ see partitions are having log file.
 
 Each partition has its own offset ,Within a single partition order is guaranteed. So from a parition consumer consumes in incremental manner.
 
-![alt text](image-12.png)
 
-![alt text](image-13.png)
 Order cant be mainatined globally,event in partition1 happened before event in partition2 cant be guarnateed.
+
+![Partition Ordering vs Global Ordering](partition-ordering-animated.svg)
+
+#### Ordering Within a Partition vs Across Partitions
+
+- **Within a single partition (Order IS guaranteed):**
+  - Each partition maintains its own sequential `next offset` counter (`0, 1, 2, ...`).
+  - Events are appended strictly to the end of that partition's log and read in increasing offset order. Kafka never re-orders events inside a partition.
+  - Example: In `Partition 0`, if `E0` is at `offset 0`, `E3` at `offset 1`, and `E5` at `offset 2`, we **know for sure** `E0` happened before `E3`, and `E3` happened before `E5`.
+
+- **Across multiple partitions (NO Global Order guaranteed):**
+  - Every partition has its **own independent offset sequence** (`Partition 1` has `offset 0, 1, ...` and `Partition 2` also has `offset 0, 1, ...`).
+  - There is no global offset or shared clock across partitions, and consumers/brokers fetch from different partitions at independent speeds.
+  - Example: Even if `E1` (`Partition 1, offset 0`) was produced at `t=1s` before `E2` (`Partition 2, offset 0`) at `t=2s`, a consumer can read `E2` before `E1`. However, `E1` (`Partition 1, offset 0`) is still guaranteed to be read before `E4` (`Partition 1, offset 1`).
+  - **Rule of thumb:** If two events must be processed in strict order (e.g., `OrderCreated` → `OrderPaid` → `OrderCancelled`), give them the **same partition key** (like `orderId`) so they always land in the **same partition**.
 
 **Broker** — a single Kafka server. A cluster has multiple brokers for redundancy. Each broker holds some partitions as leader, and some as replicas.
 
@@ -68,81 +78,70 @@ Order cant be mainatined globally,event in partition1 happened before event in p
 
 
 
-![alt text](image-14.png)
+### Append-Only Partition Logs
 
+Every partition is stored on disk as an **append-only log**. When a new event arrives (for example, `E5` routed to `Partition 2`), Kafka appends it strictly at the end of `order-events-2`'s log file and assigns the next incremental offset — existing events are never modified or re-ordered.
 
-![alt text](image-15.png)
+![Append-Only Partition Logs Animated](append-only-log-animated.svg)
 
-In log file of partition-2  E5 is apended!!
+---
 
-Till now we have seen partition has log file and now see instead of having 1 big log file it has segment haing offset ranges.
+### Segments — Splitting a Partition's Log File
 
+Instead of keeping **one giant `.log` file** per partition, Kafka splits each partition into **multiple segment files** with fixed offset ranges:
 
-
-```
-kafka-logs/                          ← Kafka data directory
+```text
+kafka-logs/                            ← Kafka data directory
 │
-└── order-events/                    ← TOPIC  (your "folder")
+└── order-events/                      ← TOPIC (folder)
     │
-    ├── order-events-0/              ← PARTITION 0  (your "subfolder")
+    ├── order-events-0/                ← PARTITION 0 (subfolder)
     │     ├── 00000000000000000000.log   ← segment: offsets 0 → 999,999
     │     ├── 00000000000001000000.log   ← segment: offsets 1,000,000 → 1,999,999
-    │     ├── 00000000000002000000.log   ← segment: offsets 2,000,000 → now
-    │     └── 00000000000000000000.index ← index file (fast offset lookup)
+    │     ├── 00000000000002000000.log   ← active segment: offsets 2,000,000 → now
+    │     └── 00000000000000000000.index ← sparse index (fast offset lookup)
     │
-    ├── order-events-1/              ← PARTITION 1  (your "subfolder")
+    ├── order-events-1/                ← PARTITION 1 (subfolder)
     │     ├── 00000000000000000000.log
     │     └── 00000000000001000000.log
     │
-    └── order-events-2/              ← PARTITION 2  (your "subfolder")
+    └── order-events-2/                ← PARTITION 2 (subfolder)
           └── 00000000000000000000.log
 ```
 
----
+![Partition Log Segments Animated](log-segments-animated.svg)
 
-### Why Kafka splits into multiple segment files
+#### Why Kafka splits into multiple segment files
 
-A partition does not use one giant file. It splits into segments because:
+- **One giant file problem:**
+  - Cannot delete old expired events (retention) without rewriting the entire file.
+  - Slow to search through millions of records.
+- **Segment files solution:**
+  - **Instant cleanup:** When an old segment expires, Kafka just deletes that single file without touching active segments.
+  - **Fast jump:** Kafka reads segment filenames + `.index` files to jump directly to any offset.
+  - **Active segment:** The last file is always the active segment where new writes append. When it reaches the configured size/time limit, Kafka closes it and opens a new segment.
 
-```
-One giant file problem:
-  - Can't delete old events (retention) without rewriting everything
-  - Slow to search through millions of records
+> Think of segments like monthly logbooks — instead of one massive book, you keep one book per month. When January's book expires, you throw it away without touching February or March.
 
-Segment files solution:
-  - Old segment expired? Just delete that one file. Fast.
-  - Kafka reads the index file to jump directly to any offset
-  - Active segment = the last file, append-only writes at the end
-```
+#### The filename tells you the offset range
 
-Think of it like a logbook — instead of one massive book, you use one book per month. When January's book is old, you throw it away without touching February or March.
-
----
-
-### The naming tells you the offset range
-
-```
+```text
 00000000000000000000.log  ← starts at offset 0
 00000000000001000000.log  ← starts at offset 1,000,000
 00000000000002000000.log  ← starts at offset 2,000,000
-
-The file name IS the first offset in that segment.
-Kafka uses this to instantly find which file contains offset 1,500,000
-→ must be in 00000000000001000000.log
 ```
 
+The **filename is the base (first) offset** in that segment. If a consumer asks for `offset 1,500,000` (or `offset 650` in `000000` / `000500` / `001000`), Kafka instantly narrows it down to the exact segment file without scanning earlier segments.
+
+---
+
+### Sparse `.index` File — Instant Byte-Position Lookup
+
+Even inside a single segment (for example, 1 GB), scanning sequentially from the start of the `.log` file would be slow. That is why every segment has a matching **`.index`** file that maps **`offset → physical byte position`** after every *N* bytes written.
+
+![Segment Index Lookup Animated](segment-index-lookup-animated.svg)
 
 
-
-
-![alt text](image-16.png)
-
-
-![alt text](image-17.png)
-
- there is an index file too ,it tells which offset you find which position or byte.We tell after how much byte store index.
-
-![alt text](image-19.png)
 
 Every segment has a matching `.index` file alongside the `.log` file.
 
@@ -212,7 +211,40 @@ offset 4 is put in segment 1 as `4300>4096`
 
 
 
-![alt text](image.png)
+
+
+![Producer Partitioner Animated](producer-partitioner-animated.svg)
+
+A Kafka topic is split into **multiple partitions**. When a producer sends a record, it must choose **exactly one partition** of that topic. The producer uses a **Partitioner** on the producer side to make this decision (default: `org.apache.kafka.clients.producer.internals.DefaultPartitioner`).
+
+### 1) Ways Partition is decided
+
+| Case | When it happens | How partition is chosen | Notes / Example |
+|---|---|---|---|
+| **1. Key is provided** | Record has a non-null key | `partition = hash(key) % number_of_partitions` (uses **Murmur2** hash internally) | Same key always goes to the same partition. Good for ordering by key. |
+| **2. Key is `null`** | No key is provided | Round-robin across available partitions (`0 → 1 → 2 → … → N-1`) | Helps distribute load evenly across partitions. |
+| **3. Custom Partitioner** | You configure your own partitioner | Your custom logic decides the partition | Implement the `Partitioner` interface. |
+| **4. Sticky Partitioner** *(since Kafka 2.4)* | Default for `null` key (improves batching, especially with idempotence enabled) | Writes to the same partition until the batch is full or timed out, then picks another partition | Improves throughput by filling batches faster and reducing metadata/request overhead. |
+
+### 2) Important points
+
+- Only **one partition** is chosen for each record.
+- The partitioner runs on the **producer side** (before sending over the network).
+- If a partition is unavailable, the producer routes to available partitions.
+- Ordering is guaranteed **only within a partition**, not across partitions.
+
+### 3) Example (`Topic: Orders` → 4 partitions: `0, 1, 2, 3`)
+
+```text
+key = "A"        → hash("A") % 4 = 2        → Partition-2
+key = "B"        → hash("B") % 4 = 1        → Partition-1
+key = "user-123" → hash("user-123") % 4 = 2 → Partition-2
+key = null       → round-robin / sticky     → 0, 1, 2, 3, ...
+```
+
+> **Remember:**
+> - **Same key** → Same partition
+> - **Null key** → Distributed (round-robin or sticky)
 
 
 
@@ -220,13 +252,36 @@ offset 4 is put in segment 1 as `4300>4096`
 
 
 
-![alt text](image-22.png)
 
-So topic and partitions are distributed across multiple brokers.
 
-One broker do not hold all topic .
+## What is a Kafka Broker?
 
-If a topic is present it will not have all partitions of that topic.
+- A **Broker** is a **single Kafka server instance** (each broker in a cluster has a unique ID, e.g., `Broker 1`, `Broker 2`, `Broker 3`).
+- It is the server that **actually stores event data on disk** (inside partition `.log` and `.index` files) and **serves client requests** — receiving writes (`Produce`) from Producers and serving reads (`Fetch`) to Consumers.
+- A broker holds **some partitions of some topics**.
+
+### 1) Single Broker
+
+![Single Kafka Broker Animated](single-broker-animated.svg)
+
+- In a single-broker setup, **one Kafka server** holds every topic and every partition (`P0`, `P1`, `P2` of `order-events`).
+- **Pros:** Simple for local development and testing.
+- **Cons:**
+  - **Single point of failure** — if `Broker 1` goes down, all topics and partitions become unavailable.
+  - **Limited capacity** — disk, CPU, and network throughput are capped by a single machine.
+
+### 2) Multiple Brokers (Kafka Cluster)
+
+![Multiple Kafka Brokers Cluster Animated](multiple-brokers-animated.svg)
+
+In production, Kafka runs as a **cluster of multiple brokers**, so topics and partitions are distributed across servers:
+
+- **One broker does NOT hold all topics.**
+- **Even if a topic is present on a broker, it does NOT hold all partitions of that topic** (e.g., `Broker 1` may hold `order-events: P0` as Leader, `Broker 2` holds `P1` as Leader, and `Broker 3` holds `P2` as Leader).
+- **Leader & Replicas:** One broker is the **Leader** for a partition (handles all reads/writes) while other brokers store **Follower Replicas** (in-sync backups).
+- **Why multiple brokers matter:**
+  - **Horizontal scalability:** Producers and consumers read/write across multiple machines in parallel.
+  - **High availability / Fault tolerance:** If one broker crashes, a replica on another broker is elected as the new Leader so data stays available.
 
 
 

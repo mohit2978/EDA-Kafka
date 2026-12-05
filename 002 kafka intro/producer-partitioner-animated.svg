@@ -1,0 +1,340 @@
+<svg viewBox="0 0 840 560" width="840" height="560" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#60a5fa" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-pink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#ec4899" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#4ade80" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-gray" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#9ca3af" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="840" height="560" fill="#1e1e1e"/>
+
+  <!-- Header -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <text x="420" y="26" font-size="16" font-weight="700" fill="#f3f4f6" text-anchor="middle">How a Kafka Producer Chooses a Partition</text>
+    <text x="420" y="44" font-size="11.5" fill="#9ca3af" text-anchor="middle">Producer-side DefaultPartitioner routes every record to 1 partition of Topic: Orders (P0, P1, P2, P3)</text>
+  </g>
+
+  <!-- ==================== CASE 1: KEY PROVIDED (HASH) ==================== -->
+  <rect x="20" y="56" width="800" height="148" rx="8" fill="#18202c" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="34" y="66" width="132" height="21" rx="4" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1"/>
+  <text x="100" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#dbeafe" text-anchor="middle">1. KEY PROVIDED</text>
+  <text x="178" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#93c5fd">Murmur2 hash(key) % 4  →  Same key ALWAYS goes to the same partition</text>
+
+  <!-- Producer + Hasher -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">
+    <rect x="42" y="102" width="118" height="62" rx="6" fill="#1e1e1e" stroke="#d4d4d4" stroke-width="1.2"/>
+    <text x="101" y="124" font-size="13" font-weight="700" fill="#f3f4f6">Producer</text>
+    <text x="101" y="142" font-family="Consolas, monospace" font-size="10.5" fill="#93c5fd">key="A", "B", "A"</text>
+    <text x="101" y="156" font-size="10" fill="#9ca3af">non-null keys</text>
+
+    <rect x="230" y="102" width="186" height="62" rx="6" fill="#1e1e1e" stroke="#60a5fa" stroke-width="1.3"/>
+    <text x="323" y="122" font-size="12" font-weight="700" fill="#bfdbfe">Partitioner (Murmur2)</text>
+    <text x="323" y="140" font-family="Consolas, monospace" font-size="10.5" fill="#fde68a">hash("A") % 4 = 2</text>
+    <text x="323" y="155" font-family="Consolas, monospace" font-size="10.5" fill="#f9a8d4">hash("B") % 4 = 1</text>
+  </g>
+
+  <line x1="160" y1="133" x2="227" y2="133" stroke="#9ca3af" stroke-width="1.3" marker-end="url(#arr-gray)"/>
+
+  <!-- Fan-out lines to Partitions -->
+  <g stroke="#475569" stroke-width="1.2">
+    <line x1="416" y1="115" x2="540" y2="96"/>
+    <line x1="416" y1="127" x2="540" y2="122" stroke="#ec4899" stroke-width="1.4" marker-end="url(#arr-pink)"/>
+    <line x1="416" y1="139" x2="540" y2="148" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+    <line x1="416" y1="151" x2="540" y2="174"/>
+  </g>
+
+  <!-- Topic Orders Partitions (Case 1) -->
+  <g font-family="Consolas, monospace" font-size="11" font-weight="700">
+    <rect x="544" y="84" width="256" height="22" rx="4" fill="#1e1e1e" stroke="#475569" stroke-width="1"/>
+    <text x="554" y="99" fill="#94a3b8">P0</text>
+    <text x="672" y="99" font-family="-apple-system, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="middle">(idle)</text>
+
+    <rect x="544" y="110" width="256" height="22" rx="4" fill="#1e1e1e" stroke="#ec4899" stroke-width="1.2">
+      <animate attributeName="fill" values="#1e1e1e;#1e1e1e;#3b182f;#3b182f;#1e1e1e" keyTimes="0;0.34;0.40;0.58;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="554" y="125" fill="#f9a8d4">P1</text>
+    <rect x="590" y="113" width="38" height="16" rx="3" fill="#be185d" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.38;0.42;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="609" y="125" font-size="10" fill="#fdf2f8" text-anchor="middle" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.38;0.42;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+      B
+    </text>
+
+    <rect x="544" y="136" width="256" height="22" rx="4" fill="#1e1e1e" stroke="#60a5fa" stroke-width="1.4">
+      <animate attributeName="fill" values="#1e1e1e;#172b4d;#172b4d;#1e1e1e" keyTimes="0;0.18;0.85;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="554" y="151" fill="#93c5fd">P2</text>
+    <rect x="590" y="139" width="38" height="16" rx="3" fill="#2563eb" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.16;0.20;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="609" y="151" font-size="10" fill="#eff6ff" text-anchor="middle" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.16;0.20;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+      A #1
+    </text>
+    <rect x="634" y="139" width="38" height="16" rx="3" fill="#2563eb" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.60;0.64;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="653" y="151" font-size="10" fill="#eff6ff" text-anchor="middle" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.60;0.64;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+      A #2
+    </text>
+    <text x="738" y="150" font-family="-apple-system, sans-serif" font-size="9.5" fill="#93c5fd" text-anchor="middle">ordered by key!</text>
+
+    <rect x="544" y="162" width="256" height="22" rx="4" fill="#1e1e1e" stroke="#475569" stroke-width="1"/>
+    <text x="554" y="177" fill="#94a3b8">P3</text>
+    <text x="672" y="177" font-family="-apple-system, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="middle">(idle)</text>
+  </g>
+
+  <!-- Case 1 Animated Records -->
+  <!-- Record A #1 -> P2 -->
+  <g opacity="0">
+    <rect x="-15" y="-9" width="30" height="18" rx="4" fill="#2563eb" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="0" y="3.5" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">k:A</text>
+    <animateTransform attributeName="transform" type="translate" values="164,133; 323,133; 416,139; 540,147; 540,147" keyTimes="0;0.08;0.12;0.19;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.18;0.20;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <!-- Record B -> P1 -->
+  <g opacity="0">
+    <rect x="-15" y="-9" width="30" height="18" rx="4" fill="#be185d" stroke="#fbcfe8" stroke-width="1"/>
+    <text x="0" y="3.5" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">k:B</text>
+    <animateTransform attributeName="transform" type="translate" values="164,133; 164,133; 323,133; 416,127; 540,121; 540,121" keyTimes="0;0.22;0.30;0.34;0.41;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.22;0.24;0.40;0.42;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <!-- Record A #2 -> P2 -->
+  <g opacity="0">
+    <rect x="-15" y="-9" width="30" height="18" rx="4" fill="#2563eb" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="0" y="3.5" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">k:A</text>
+    <animateTransform attributeName="transform" type="translate" values="164,133; 164,133; 323,133; 416,139; 540,147; 540,147" keyTimes="0;0.44;0.52;0.56;0.63;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.44;0.46;0.62;0.64;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+
+
+  <!-- ==================== CASE 2: NULL KEY (ROUND-ROBIN) ==================== -->
+  <rect x="20" y="214" width="800" height="142" rx="8" fill="#231f17" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="34" y="224" width="166" height="21" rx="4" fill="#78350f" stroke="#fbbf24" stroke-width="1"/>
+  <text x="117" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#fef3c7" text-anchor="middle">2. KEY = NULL (Round-Robin)</text>
+  <text x="212" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#fde68a">Rotates 0 → 1 → 2 → 3 → 0…  (even load distribution)</text>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">
+    <rect x="42" y="258" width="118" height="60" rx="6" fill="#1e1e1e" stroke="#d4d4d4" stroke-width="1.2"/>
+    <text x="101" y="280" font-size="13" font-weight="700" fill="#f3f4f6">Producer</text>
+    <text x="101" y="297" font-family="Consolas, monospace" font-size="10.5" fill="#fde68a">key = null</text>
+    <text x="101" y="311" font-size="10" fill="#9ca3af">m1, m2, m3, m4</text>
+
+    <rect x="230" y="258" width="186" height="60" rx="6" fill="#1e1e1e" stroke="#fbbf24" stroke-width="1.3"/>
+    <text x="323" y="280" font-size="12" font-weight="700" fill="#fef3c7">Round-Robin Pointer</text>
+    <text x="323" y="300" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#fbbf24">0 → 1 → 2 → 3 ↺</text>
+  </g>
+
+  <line x1="160" y1="288" x2="227" y2="288" stroke="#9ca3af" stroke-width="1.3" marker-end="url(#arr-gray)"/>
+
+  <!-- Fan-out lines -->
+  <g stroke="#fbbf24" stroke-width="1.2" opacity="0.75">
+    <line x1="416" y1="272" x2="540" y2="253" marker-end="url(#arr-amber)"/>
+    <line x1="416" y1="282" x2="540" y2="278" marker-end="url(#arr-amber)"/>
+    <line x1="416" y1="294" x2="540" y2="303" marker-end="url(#arr-amber)"/>
+    <line x1="416" y1="304" x2="540" y2="328" marker-end="url(#arr-amber)"/>
+  </g>
+
+  <!-- Topic Orders Partitions (Case 2) -->
+  <g font-family="Consolas, monospace" font-size="11" font-weight="700">
+    <rect x="544" y="241" width="256" height="21" rx="4" fill="#1e1e1e" stroke="#fbbf24" stroke-width="1"/>
+    <text x="554" y="255" fill="#fde68a">P0</text>
+    <rect x="590" y="244" width="38" height="15" rx="3" fill="#d97706" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.14;0.18;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="609" y="255" font-size="10" fill="#fffbeb" text-anchor="middle" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.14;0.18;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+      m1
+    </text>
+
+    <rect x="544" y="266" width="256" height="21" rx="4" fill="#1e1e1e" stroke="#fbbf24" stroke-width="1"/>
+    <text x="554" y="280" fill="#fde68a">P1</text>
+    <rect x="590" y="269" width="38" height="15" rx="3" fill="#d97706" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.34;0.38;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="609" y="280" font-size="10" fill="#fffbeb" text-anchor="middle" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.34;0.38;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+      m2
+    </text>
+
+    <rect x="544" y="291" width="256" height="21" rx="4" fill="#1e1e1e" stroke="#fbbf24" stroke-width="1"/>
+    <text x="554" y="305" fill="#fde68a">P2</text>
+    <rect x="590" y="294" width="38" height="15" rx="3" fill="#d97706" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.54;0.58;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="609" y="305" font-size="10" fill="#fffbeb" text-anchor="middle" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.54;0.58;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+      m3
+    </text>
+
+    <rect x="544" y="316" width="256" height="21" rx="4" fill="#1e1e1e" stroke="#fbbf24" stroke-width="1"/>
+    <text x="554" y="330" fill="#fde68a">P3</text>
+    <rect x="590" y="319" width="38" height="15" rx="3" fill="#d97706" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.74;0.78;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="609" y="330" font-size="10" fill="#fffbeb" text-anchor="middle" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.74;0.78;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+      m4
+    </text>
+  </g>
+
+  <!-- Case 2 Animated Packets m1..m4 -> P0..P3 -->
+  <g opacity="0">
+    <circle cx="0" cy="0" r="8" fill="#f59e0b" stroke="#fef3c7" stroke-width="1"/>
+    <text x="0" y="3.5" font-family="Consolas, monospace" font-size="8.5" font-weight="700" fill="#1e1e1e" text-anchor="middle">m1</text>
+    <animateTransform attributeName="transform" type="translate" values="164,288; 323,288; 416,272; 540,252; 540,252" keyTimes="0;0.07;0.11;0.17;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.16;0.18;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <g opacity="0">
+    <circle cx="0" cy="0" r="8" fill="#f59e0b" stroke="#fef3c7" stroke-width="1"/>
+    <text x="0" y="3.5" font-family="Consolas, monospace" font-size="8.5" font-weight="700" fill="#1e1e1e" text-anchor="middle">m2</text>
+    <animateTransform attributeName="transform" type="translate" values="164,288; 164,288; 323,288; 416,282; 540,277; 540,277" keyTimes="0;0.20;0.27;0.31;0.37;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.20;0.22;0.36;0.38;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <g opacity="0">
+    <circle cx="0" cy="0" r="8" fill="#f59e0b" stroke="#fef3c7" stroke-width="1"/>
+    <text x="0" y="3.5" font-family="Consolas, monospace" font-size="8.5" font-weight="700" fill="#1e1e1e" text-anchor="middle">m3</text>
+    <animateTransform attributeName="transform" type="translate" values="164,288; 164,288; 323,288; 416,294; 540,302; 540,302" keyTimes="0;0.40;0.47;0.51;0.57;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.40;0.42;0.56;0.58;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <g opacity="0">
+    <circle cx="0" cy="0" r="8" fill="#f59e0b" stroke="#fef3c7" stroke-width="1"/>
+    <text x="0" y="3.5" font-family="Consolas, monospace" font-size="8.5" font-weight="700" fill="#1e1e1e" text-anchor="middle">m4</text>
+    <animateTransform attributeName="transform" type="translate" values="164,288; 164,288; 323,288; 416,304; 540,327; 540,327" keyTimes="0;0.60;0.67;0.71;0.77;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.60;0.62;0.76;0.78;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+
+
+  <!-- ==================== CASE 3: STICKY PARTITIONER (KAFKA 2.4+) ==================== -->
+  <rect x="20" y="366" width="800" height="146" rx="8" fill="#17221b" stroke="#22c55e" stroke-width="1.5"/>
+  <rect x="34" y="376" width="212" height="21" rx="4" fill="#14532d" stroke="#4ade80" stroke-width="1"/>
+  <text x="140" y="390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#bbf7d0" text-anchor="middle">3. STICKY PARTITIONER (Kafka 2.4+)</text>
+  <text x="258" y="390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#86efac">Sticks to one partition to fill a batch, then switches (higher throughput)</text>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">
+    <rect x="42" y="410" width="118" height="60" rx="6" fill="#1e1e1e" stroke="#d4d4d4" stroke-width="1.2"/>
+    <text x="101" y="432" font-size="13" font-weight="700" fill="#f3f4f6">Producer</text>
+    <text x="101" y="449" font-family="Consolas, monospace" font-size="10.5" fill="#86efac">key = null</text>
+    <text x="101" y="463" font-size="10" fill="#9ca3af">s1, s2, s3 → s4</text>
+
+    <rect x="230" y="410" width="186" height="60" rx="6" fill="#1e1e1e" stroke="#4ade80" stroke-width="1.3"/>
+    <text x="323" y="430" font-size="12" font-weight="700" fill="#bbf7d0">Sticky Batcher</text>
+    <text x="323" y="446" font-size="10.5" fill="#86efac">Batch to P1 until full</text>
+    <text x="323" y="461" font-size="10" fill="#9ca3af">then switch → P3</text>
+  </g>
+
+  <line x1="160" y1="440" x2="227" y2="440" stroke="#9ca3af" stroke-width="1.3" marker-end="url(#arr-gray)"/>
+
+  <!-- Fan-out lines -->
+  <g stroke="#475569" stroke-width="1.2">
+    <line x1="416" y1="424" x2="540" y2="405"/>
+    <line x1="416" y1="434" x2="540" y2="430" stroke="#4ade80" stroke-width="1.5" marker-end="url(#arr-green)"/>
+    <line x1="416" y1="446" x2="540" y2="455"/>
+    <line x1="416" y1="456" x2="540" y2="480" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  </g>
+
+  <!-- Topic Orders Partitions (Case 3) -->
+  <g font-family="Consolas, monospace" font-size="11" font-weight="700">
+    <rect x="544" y="393" width="256" height="21" rx="4" fill="#1e1e1e" stroke="#475569" stroke-width="1"/>
+    <text x="554" y="407" fill="#94a3b8">P0</text>
+
+    <!-- P1 receives sticky batch s1, s2, s3 -->
+    <rect x="544" y="418" width="256" height="21" rx="4" fill="#1e1e1e" stroke="#4ade80" stroke-width="1.4">
+      <animate attributeName="fill" values="#1e1e1e;#143822;#143822;#1e1e1e" keyTimes="0;0.14;0.65;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="554" y="432" fill="#86efac">P1</text>
+    <rect x="590" y="421" width="32" height="15" rx="3" fill="#16a34a" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.14;0.18;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="606" y="432" font-size="10" fill="#f0fdf4" text-anchor="middle" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.14;0.18;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+      s1
+    </text>
+    <rect x="626" y="421" width="32" height="15" rx="3" fill="#16a34a" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.34;0.38;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="642" y="432" font-size="10" fill="#f0fdf4" text-anchor="middle" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.34;0.38;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+      s2
+    </text>
+    <rect x="662" y="421" width="32" height="15" rx="3" fill="#16a34a" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.54;0.58;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="678" y="432" font-size="10" fill="#f0fdf4" text-anchor="middle" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.54;0.58;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+      s3
+    </text>
+    <text x="748" y="432" font-family="-apple-system, sans-serif" font-size="9.5" fill="#86efac" text-anchor="middle" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.56;0.60;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+      Batch full!
+    </text>
+
+    <rect x="544" y="443" width="256" height="21" rx="4" fill="#1e1e1e" stroke="#475569" stroke-width="1"/>
+    <text x="554" y="457" fill="#94a3b8">P2</text>
+
+    <!-- P3 receives next sticky batch s4 -->
+    <rect x="544" y="468" width="256" height="21" rx="4" fill="#1e1e1e" stroke="#38bdf8" stroke-width="1.2">
+      <animate attributeName="fill" values="#1e1e1e;#1e1e1e;#172b3d;#172b3d;#1e1e1e" keyTimes="0;0.74;0.78;0.94;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="554" y="482" fill="#7dd3fc">P3</text>
+    <rect x="590" y="471" width="32" height="15" rx="3" fill="#0284c7" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.74;0.78;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="606" y="482" font-size="10" fill="#f0f9ff" text-anchor="middle" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.74;0.78;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+      s4
+    </text>
+    <text x="720" y="482" font-family="-apple-system, sans-serif" font-size="9.5" fill="#7dd3fc" text-anchor="middle" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.76;0.80;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+      switched partition
+    </text>
+  </g>
+
+  <!-- Case 3 Animated Packets s1..s3 -> P1, s4 -> P3 -->
+  <g opacity="0">
+    <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#22c55e" stroke="#dcfce7" stroke-width="1"/>
+    <text x="0" y="3" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#052e16" text-anchor="middle">s1</text>
+    <animateTransform attributeName="transform" type="translate" values="164,440; 323,440; 416,434; 540,429; 540,429" keyTimes="0;0.07;0.11;0.17;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.16;0.18;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <g opacity="0">
+    <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#22c55e" stroke="#dcfce7" stroke-width="1"/>
+    <text x="0" y="3" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#052e16" text-anchor="middle">s2</text>
+    <animateTransform attributeName="transform" type="translate" values="164,440; 164,440; 323,440; 416,434; 540,429; 540,429" keyTimes="0;0.20;0.27;0.31;0.37;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.20;0.22;0.36;0.38;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <g opacity="0">
+    <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#22c55e" stroke="#dcfce7" stroke-width="1"/>
+    <text x="0" y="3" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#052e16" text-anchor="middle">s3</text>
+    <animateTransform attributeName="transform" type="translate" values="164,440; 164,440; 323,440; 416,434; 540,429; 540,429" keyTimes="0;0.40;0.47;0.51;0.57;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.40;0.42;0.56;0.58;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <g opacity="0">
+    <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#0284c7" stroke="#bae6fd" stroke-width="1"/>
+    <text x="0" y="3" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#f0f9ff" text-anchor="middle">s4</text>
+    <animateTransform attributeName="transform" type="translate" values="164,440; 164,440; 323,440; 416,456; 540,479; 540,479" keyTimes="0;0.60;0.67;0.71;0.77;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.60;0.62;0.76;0.78;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Footer -->
+  <rect x="20" y="520" width="800" height="30" rx="6" fill="#262626" stroke="#404040" stroke-width="1"/>
+  <text x="420" y="539" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#e5e7eb" text-anchor="middle">
+    <tspan font-weight="700" fill="#93c5fd">4. Custom Partitioner:</tspan> implement <tspan font-family="Consolas, monospace" fill="#fde68a">Partitioner</tspan> interface
+    <tspan fill="#6b7280">   |   </tspan>
+    <tspan font-weight="700" fill="#fca5a5">Rule:</tspan> Ordering is guaranteed ONLY within a partition, not across partitions
+  </text>
+</svg>

@@ -23,7 +23,7 @@ A fact that something happened in the past.
 
 ## The problem — REST / Synchronous Distributed Microservices
 
-![alt text](image-p2-1.png)
+![Synchronous REST Microservices Sequence](image-p2-1.svg)
 
 ```
 User → OrderService:      Place order
@@ -66,7 +66,8 @@ OrderService → User: Order Placed
 
 ## The Event Driven Architecture version
 
-![alt text](image-p3-2.png)
+
+![Event Driven Architecture Sequence](image-p3-2.svg)
 
 ```
 Real-time Processing (synchronous, kept minimal):
@@ -120,16 +121,20 @@ Those all happen asynchronously, reacting to published events.
 
 ## Key EDA Components & how events move
 
-![alt text](image-p4-3.png)
+
+![EDA Components Flow](image-p4-3.svg)
 
 ```
 Producer → Event Router / Broker → Consumer1
                                  → Consumer2
 ```
 
+![Push vs Pull Model Comparison](push-vs-pull-animated.svg)
+
 ### Push model
 
-![alt text](image-p4-4.png)
+
+![Push Model Sequence](image-p4-4.svg)
 
 ```
 Producer → Broker: Publish Message
@@ -142,7 +147,8 @@ consumer can process.
 
 ### Pull model
 
-![alt text](image-p4-5.png)
+
+![Pull Model Sequence](image-p4-5.svg)
 
 ```
 Producer → Broker: Publish Message (x2)

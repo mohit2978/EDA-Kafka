@@ -1,0 +1,83 @@
+<svg viewBox="0 0 760 442" width="760" height="442" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow-white" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 8,4 L 1,7" fill="none" stroke="#d4d4d4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-gray" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 8,4 L 1,7" fill="none" stroke="#8c8c8c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-gold" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 8,4 L 1,7" fill="none" stroke="#d4a024" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-peach" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 8,4 L 1,7" fill="none" stroke="#d99b78" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 8,4 L 1,7" fill="none" stroke="#5aa9e6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 8,4 L 1,7" fill="none" stroke="#9b6dd7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="760" height="442" fill="#1e1e1e"/>
+
+  <!-- Participant Boxes -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#f3f4f6" text-anchor="middle">
+    <rect x="23" y="15" width="62" height="29" fill="#1e1e1e" stroke="#d4d4d4" stroke-width="1.3"/>
+    <text x="54" y="35">User</text>
+
+    <rect x="135" y="18" width="110" height="28" fill="#1e1e1e" stroke="#d4d4d4" stroke-width="1.3"/>
+    <text x="190" y="37">OrderService</text>
+
+    <rect x="288" y="15" width="129" height="29" fill="#1e1e1e" stroke="#d4d4d4" stroke-width="1.3"/>
+    <text x="352.5" y="35">PaymentService</text>
+
+    <rect x="452" y="15" width="132" height="29" fill="#1e1e1e" stroke="#d4d4d4" stroke-width="1.3"/>
+    <text x="518" y="35">InventoryService</text>
+
+    <rect x="608" y="14" width="146" height="29" fill="#1e1e1e" stroke="#d4d4d4" stroke-width="1.3"/>
+    <text x="681" y="34" font-size="15">NotificationService</text>
+  </g>
+
+  <!-- Lifelines -->
+  <g stroke="#d4d4d4" stroke-width="1.3">
+    <line x1="53" y1="44" x2="53" y2="426"/>
+    <line x1="190" y1="46" x2="190" y2="425"/>
+    <line x1="352" y1="44" x2="352" y2="426"/>
+    <line x1="518" y1="44" x2="518" y2="428"/>
+    <line x1="681" y1="43" x2="681" y2="430"/>
+  </g>
+
+  <!-- Sequence Messages -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" paint-order="stroke" stroke="#1e1e1e" stroke-width="3">
+    <!-- Place order -->
+    <text x="81" y="90" fill="#b5d99c">Place order</text>
+    <line x1="53" y1="95" x2="188" y2="95" stroke="#d4d4d4" stroke-width="1.3" marker-end="url(#arrow-white)"/>
+
+    <!-- Check Real time Inventory -->
+    <text x="212" y="119" fill="#facc15">Check Real time Inventory</text>
+    <line x1="190" y1="124" x2="516" y2="124" stroke="#d4a024" stroke-width="1.4" marker-end="url(#arrow-gold)"/>
+    <line x1="518" y1="141" x2="192" y2="141" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow-gray)"/>
+
+    <!-- Process Payment -->
+    <text x="214" y="175" fill="#f0b090">Process Payment</text>
+    <line x1="190" y1="181" x2="350" y2="181" stroke="#d99b78" stroke-width="1.4" marker-end="url(#arrow-peach)"/>
+    <line x1="352" y1="198" x2="192" y2="198" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow-gray)"/>
+
+    <!-- Reserve Inventory -->
+    <text x="218" y="232" fill="#7ec8ff">Reserve Inventory</text>
+    <line x1="190" y1="237" x2="516" y2="237" stroke="#5aa9e6" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+    <line x1="518" y1="254" x2="192" y2="254" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow-gray)"/>
+
+    <!-- Send Notification -->
+    <text x="219" y="287" fill="#b388eb">Send Notification</text>
+    <line x1="190" y1="293" x2="679" y2="293" stroke="#9b6dd7" stroke-width="1.4" marker-end="url(#arrow-purple)"/>
+    <line x1="681" y1="312" x2="192" y2="312" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow-gray)"/>
+
+    <!-- Order Placed -->
+    <text x="83" y="357" fill="#b5d99c">Order Placed</text>
+    <line x1="190" y1="364" x2="55" y2="364" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow-gray)"/>
+  </g>
+</svg>

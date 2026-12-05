@@ -12,7 +12,7 @@ A typical cluster contains brokers that host topic partitions and controllers th
 
 ![Kafka cluster with producer, brokers, controllers, partitions, and consumer group](images/kafka-cluster-layout.png)
 
-*Kafka cluster layout from the PDF.*
+
 
 ```text
 Producer publishes events
@@ -23,7 +23,6 @@ Producer publishes events
 
 ![Producer-to-consumer event-processing flow](images/producer-consumer-flow.png)
 
-*Current producer-to-consumer processing flow from the PDF.*
 
 ## Stateless processing with a plain Kafka Consumer
 
@@ -33,7 +32,7 @@ In the basic consumer flow:
 - The output depends only on the current event.
 - The consumer does not need to remember earlier events or messages.
 
-This is called **stateless processing**.
+This is called **stateless processing**. This cannot be done by normal consumer.
 
 ## Why stateful processing is different
 
@@ -51,7 +50,7 @@ Examples of real-time aggregation include:
 - Total revenue per customer
   - Customer 1: `$100`
   - Customer 2: `$150`
-- A real-time leaderboard
+- A real-time leaderboard(can be done by redis Zset)
   - User C: `50` points
   - User A: `35` points
   - User B: `15` points

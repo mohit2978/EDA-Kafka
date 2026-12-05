@@ -1,0 +1,170 @@
+<svg viewBox="0 0 820 356" width="820" height="356" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#60a5fa" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#4ade80" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="820" height="356" fill="#1e1e1e"/>
+
+  <!-- Header -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <text x="410" y="25" font-size="16" font-weight="700" fill="#f3f4f6" text-anchor="middle">Single Kafka Broker — All Partitions on One Server</text>
+    <text x="410" y="43" font-size="11.5" fill="#9ca3af" text-anchor="middle">1 Kafka server instance stores all partitions of the topic and serves both Producer writes and Consumer reads</text>
+  </g>
+
+  <!-- Producer -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">
+    <rect x="34" y="132" width="124" height="76" rx="6" fill="#1e1e1e" stroke="#60a5fa" stroke-width="1.4"/>
+    <text x="96" y="158" font-size="14" font-weight="700" fill="#f3f4f6">Producer</text>
+    <text x="96" y="176" font-family="Consolas, monospace" font-size="10.5" fill="#93c5fd">writes E0, E1, E2</text>
+    <text x="96" y="192" font-size="10" fill="#9ca3af">to Topic partitions</text>
+  </g>
+
+  <!-- Arrow Producer -> Broker -->
+  <line x1="158" y1="170" x2="234" y2="170" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <text x="196" y="158" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600" fill="#93c5fd" text-anchor="middle">Produce</text>
+
+  <!-- Single Kafka Broker Box -->
+  <rect x="238" y="64" width="344" height="222" rx="8" fill="#221e1a" stroke="#d97706" stroke-width="1.6"/>
+  <rect x="252" y="74" width="142" height="22" rx="4" fill="#78350f" stroke="#f59e0b" stroke-width="1"/>
+  <text x="323" y="89" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#fef3c7" text-anchor="middle">Kafka Broker 1</text>
+  <text x="406" y="89" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#fde68a">Single server (disk + I/O)</text>
+
+  <!-- Topic Box inside Broker 1 -->
+  <rect x="256" y="106" width="308" height="164" rx="6" fill="#1e1e1e" stroke="#ef4444" stroke-width="1.3"/>
+  <text x="410" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#fca5a5" text-anchor="middle">Topic: order-events (all partitions here)</text>
+
+  <!-- Partitions P0, P1, P2 -->
+  <g font-family="Consolas, monospace" font-size="11" font-weight="700">
+    <!-- P0 -->
+    <rect x="272" y="136" width="276" height="34" rx="4" fill="#252526" stroke="#60a5fa" stroke-width="1.1"/>
+    <text x="284" y="157" fill="#93c5fd">P0</text>
+    <rect x="316" y="142" width="44" height="22" rx="3" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1" opacity="0.25">
+      <animate attributeName="opacity" values="0.25;1;1;0.25;0.25" keyTimes="0;0.14;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="338" y="157" fill="#eff6ff" text-anchor="middle" opacity="0.25">
+      <animate attributeName="opacity" values="0.25;1;1;0.25;0.25" keyTimes="0;0.14;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+      E0
+    </text>
+    <rect x="368" y="142" width="44" height="22" rx="3" fill="#1e1e1e" stroke="#475569" stroke-dasharray="3 2" stroke-width="1"/>
+    <rect x="420" y="142" width="44" height="22" rx="3" fill="#1e1e1e" stroke="#475569" stroke-dasharray="3 2" stroke-width="1"/>
+    <text x="506" y="157" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="400" fill="#9ca3af" text-anchor="middle">Leader (on B1)</text>
+
+    <!-- P1 -->
+    <rect x="272" y="180" width="276" height="34" rx="4" fill="#252526" stroke="#fbbf24" stroke-width="1.1"/>
+    <text x="284" y="201" fill="#fde68a">P1</text>
+    <rect x="316" y="186" width="44" height="22" rx="3" fill="#b45309" stroke="#fde68a" stroke-width="1" opacity="0.25">
+      <animate attributeName="opacity" values="0.25;0.25;1;1;0.25;0.25" keyTimes="0;0.24;0.30;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="338" y="201" fill="#fffbeb" text-anchor="middle" opacity="0.25">
+      <animate attributeName="opacity" values="0.25;0.25;1;1;0.25;0.25" keyTimes="0;0.24;0.30;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+      E1
+    </text>
+    <rect x="368" y="186" width="44" height="22" rx="3" fill="#1e1e1e" stroke="#475569" stroke-dasharray="3 2" stroke-width="1"/>
+    <rect x="420" y="186" width="44" height="22" rx="3" fill="#1e1e1e" stroke="#475569" stroke-dasharray="3 2" stroke-width="1"/>
+    <text x="506" y="201" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="400" fill="#9ca3af" text-anchor="middle">Leader (on B1)</text>
+
+    <!-- P2 -->
+    <rect x="272" y="224" width="276" height="34" rx="4" fill="#252526" stroke="#4ade80" stroke-width="1.1"/>
+    <text x="284" y="245" fill="#86efac">P2</text>
+    <rect x="316" y="230" width="44" height="22" rx="3" fill="#15803d" stroke="#86efac" stroke-width="1" opacity="0.25">
+      <animate attributeName="opacity" values="0.25;0.25;1;1;0.25;0.25" keyTimes="0;0.40;0.46;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="338" y="245" fill="#f0fdf4" text-anchor="middle" opacity="0.25">
+      <animate attributeName="opacity" values="0.25;0.25;1;1;0.25;0.25" keyTimes="0;0.40;0.46;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+      E2
+    </text>
+    <rect x="368" y="230" width="44" height="22" rx="3" fill="#1e1e1e" stroke="#475569" stroke-dasharray="3 2" stroke-width="1"/>
+    <rect x="420" y="230" width="44" height="22" rx="3" fill="#1e1e1e" stroke="#475569" stroke-dasharray="3 2" stroke-width="1"/>
+    <text x="506" y="245" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="400" fill="#9ca3af" text-anchor="middle">Leader (on B1)</text>
+  </g>
+
+  <!-- Arrow Broker -> Consumer -->
+  <line x1="582" y1="170" x2="658" y2="170" stroke="#4ade80" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <text x="620" y="158" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600" fill="#86efac" text-anchor="middle">Consume</text>
+
+  <!-- Consumer -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">
+    <rect x="662" y="132" width="124" height="76" rx="6" fill="#1e1e1e" stroke="#4ade80" stroke-width="1.4"/>
+    <text x="724" y="156" font-size="14" font-weight="700" fill="#f3f4f6">Consumer</text>
+    <text x="724" y="174" font-size="10" fill="#86efac">Reads from Broker 1</text>
+
+    <!-- Received badges -->
+    <g font-family="Consolas, monospace" font-size="9.5" font-weight="700">
+      <rect x="674" y="183" width="28" height="16" rx="3" fill="#1d4ed8" opacity="0.2">
+        <animate attributeName="opacity" values="0.2;0.2;1;1;0.2;0.2" keyTimes="0;0.54;0.60;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+      </rect>
+      <text x="688" y="194" fill="#eff6ff" opacity="0.2">
+        <animate attributeName="opacity" values="0.2;0.2;1;1;0.2;0.2" keyTimes="0;0.54;0.60;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+        E0
+      </text>
+
+      <rect x="710" y="183" width="28" height="16" rx="3" fill="#b45309" opacity="0.2">
+        <animate attributeName="opacity" values="0.2;0.2;1;1;0.2;0.2" keyTimes="0;0.66;0.72;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+      </rect>
+      <text x="724" y="194" fill="#fffbeb" opacity="0.2">
+        <animate attributeName="opacity" values="0.2;0.2;1;1;0.2;0.2" keyTimes="0;0.66;0.72;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+        E1
+      </text>
+
+      <rect x="746" y="183" width="28" height="16" rx="3" fill="#15803d" opacity="0.2">
+        <animate attributeName="opacity" values="0.2;0.2;1;1;0.2;0.2" keyTimes="0;0.78;0.84;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+      </rect>
+      <text x="760" y="194" fill="#f0fdf4" opacity="0.2">
+        <animate attributeName="opacity" values="0.2;0.2;1;1;0.2;0.2" keyTimes="0;0.78;0.84;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+        E2
+      </text>
+    </g>
+  </g>
+
+  <!-- Animated Packets: Producer -> Broker (E0, E1, E2) -->
+  <g opacity="0">
+    <rect x="-12" y="-9" width="24" height="18" rx="3" fill="#2563eb" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="0" y="3.5" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">E0</text>
+    <animateTransform attributeName="transform" type="translate" values="164,170; 244,170; 338,153; 338,153" keyTimes="0;0.06;0.14;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.13;0.15;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <g opacity="0">
+    <rect x="-12" y="-9" width="24" height="18" rx="3" fill="#d97706" stroke="#fef3c7" stroke-width="1"/>
+    <text x="0" y="3.5" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">E1</text>
+    <animateTransform attributeName="transform" type="translate" values="164,170; 164,170; 244,170; 338,197; 338,197" keyTimes="0;0.16;0.22;0.30;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.16;0.18;0.29;0.31;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <g opacity="0">
+    <rect x="-12" y="-9" width="24" height="18" rx="3" fill="#16a34a" stroke="#dcfce7" stroke-width="1"/>
+    <text x="0" y="3.5" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">E2</text>
+    <animateTransform attributeName="transform" type="translate" values="164,170; 164,170; 244,170; 338,241; 338,241" keyTimes="0;0.32;0.38;0.46;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.32;0.34;0.45;0.47;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Animated Packets: Broker -> Consumer (E0, E1, E2) -->
+  <g opacity="0">
+    <rect x="-12" y="-9" width="24" height="18" rx="3" fill="#2563eb" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="0" y="3.5" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">E0</text>
+    <animateTransform attributeName="transform" type="translate" values="552,153; 552,153; 658,170; 658,170" keyTimes="0;0.48;0.58;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.48;0.50;0.57;0.59;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <g opacity="0">
+    <rect x="-12" y="-9" width="24" height="18" rx="3" fill="#d97706" stroke="#fef3c7" stroke-width="1"/>
+    <text x="0" y="3.5" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">E1</text>
+    <animateTransform attributeName="transform" type="translate" values="552,197; 552,197; 658,170; 658,170" keyTimes="0;0.60;0.70;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.60;0.62;0.69;0.71;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <g opacity="0">
+    <rect x="-12" y="-9" width="24" height="18" rx="3" fill="#16a34a" stroke="#dcfce7" stroke-width="1"/>
+    <text x="0" y="3.5" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">E2</text>
+    <animateTransform attributeName="transform" type="translate" values="552,241; 552,241; 658,170; 658,170" keyTimes="0;0.72;0.82;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.72;0.74;0.81;0.83;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Footer Limitation Note -->
+  <rect x="20" y="304" width="780" height="36" rx="6" fill="#2a1d1d" stroke="#ef4444" stroke-width="1.1"/>
+  <text x="410" y="326" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#fecaca" text-anchor="middle">
+    <tspan font-weight="700" fill="#f87171">⚠ Single Broker Limitation:</tspan> If Broker 1 crashes, ALL data is unavailable  •  Throughput &amp; storage are capped by 1 server
+  </text>
+</svg>

@@ -1,0 +1,228 @@
+<svg viewBox="0 0 840 500" width="840" height="500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#60a5fa" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#4ade80" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-cyan" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 6,3.5 L 1,6" fill="none" stroke="#38bdf8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="840" height="500" fill="#1e1e1e"/>
+
+  <!-- Header -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <text x="420" y="25" font-size="16" font-weight="700" fill="#f3f4f6" text-anchor="middle">Multiple Kafka Brokers (Cluster) — Distributed Partitions &amp; Replication</text>
+    <text x="420" y="42" font-size="11.5" fill="#9ca3af" text-anchor="middle">No single broker holds all topics or all partitions — Leaders handle I/O across servers while Replicas copy for fault tolerance</text>
+  </g>
+
+  <!-- Producer -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">
+    <rect x="295" y="56" width="250" height="44" rx="6" fill="#1e1e1e" stroke="#60a5fa" stroke-width="1.4"/>
+    <text x="420" y="75" font-size="13.5" font-weight="700" fill="#f3f4f6">Producers</text>
+    <text x="420" y="91" font-family="Consolas, monospace" font-size="10" fill="#93c5fd">write directly to each partition's Leader</text>
+  </g>
+
+  <!-- Kafka Cluster Outer Frame -->
+  <rect x="20" y="130" width="800" height="236" rx="10" fill="#181c22" stroke="#475569" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <rect x="34" y="120" width="128" height="20" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="98" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#cbd5e1" text-anchor="middle">KAFKA CLUSTER</text>
+
+  <!-- ==================== BROKER 1 ==================== -->
+  <rect x="38" y="152" width="234" height="198" rx="8" fill="#1e1e1e" stroke="#60a5fa" stroke-width="1.5"/>
+  <rect x="52" y="162" width="84" height="20" rx="4" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1"/>
+  <text x="94" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#dbeafe" text-anchor="middle">Broker 1</text>
+  <text x="256" y="176" font-family="-apple-system, sans-serif" font-size="9.5" fill="#9ca3af" text-anchor="end">Server #1</text>
+
+  <!-- Order-events P0 (Leader) -->
+  <rect x="50" y="192" width="210" height="58" rx="5" fill="#172536" stroke="#60a5fa" stroke-width="1.3">
+    <animate attributeName="fill" values="#172536;#1e3a5f;#172536" keyTimes="0;0.18;1" dur="8s" repeatCount="indefinite"/>
+  </rect>
+  <text x="60" y="209" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#93c5fd">order-events : P0</text>
+  <rect x="196" y="197" width="54" height="16" rx="3" fill="#14532d" stroke="#4ade80" stroke-width="0.9"/>
+  <text x="223" y="208" font-family="-apple-system, sans-serif" font-size="9" font-weight="700" fill="#86efac" text-anchor="middle">LEADER</text>
+  <rect x="60" y="220" width="38" height="20" rx="3" fill="#2563eb" opacity="0.25">
+    <animate attributeName="opacity" values="0.25;1;1;0.25;0.25" keyTimes="0;0.14;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+  </rect>
+  <text x="79" y="234" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#eff6ff" text-anchor="middle" opacity="0.25">
+    <animate attributeName="opacity" values="0.25;1;1;0.25;0.25" keyTimes="0;0.14;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+    E0
+  </text>
+  <text x="176" y="234" font-family="-apple-system, sans-serif" font-size="9.5" fill="#94a3b8" text-anchor="middle">handles R/W</text>
+
+  <!-- Payment-events P0 (Replica) -->
+  <rect x="50" y="260" width="210" height="54" rx="5" fill="#202022" stroke="#64748b" stroke-dasharray="4 3" stroke-width="1.1"/>
+  <text x="60" y="277" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#cbd5e1">payment-events : P0</text>
+  <rect x="196" y="265" width="54" height="16" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="0.9"/>
+  <text x="223" y="276" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">REPLICA</text>
+  <text x="155" y="299" font-family="-apple-system, sans-serif" font-size="9.5" fill="#7dd3fc" text-anchor="middle">sync copy from Broker 2</text>
+
+  <text x="155" y="337" font-family="-apple-system, sans-serif" font-size="9.5" fill="#6b7280" text-anchor="middle">(Does NOT hold P1, P2 of orders)</text>
+
+
+  <!-- ==================== BROKER 2 ==================== -->
+  <rect x="303" y="152" width="234" height="198" rx="8" fill="#1e1e1e" stroke="#fbbf24" stroke-width="1.5"/>
+  <rect x="317" y="162" width="84" height="20" rx="4" fill="#78350f" stroke="#fbbf24" stroke-width="1"/>
+  <text x="359" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#fef3c7" text-anchor="middle">Broker 2</text>
+  <text x="521" y="176" font-family="-apple-system, sans-serif" font-size="9.5" fill="#9ca3af" text-anchor="end">Server #2</text>
+
+  <!-- Order-events P1 (Leader) -->
+  <rect x="315" y="192" width="210" height="58" rx="5" fill="#2b2316" stroke="#fbbf24" stroke-width="1.3">
+    <animate attributeName="fill" values="#2b2316;#423117;#2b2316" keyTimes="0;0.34;1" dur="8s" repeatCount="indefinite"/>
+  </rect>
+  <text x="325" y="209" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#fde68a">order-events : P1</text>
+  <rect x="461" y="197" width="54" height="16" rx="3" fill="#14532d" stroke="#4ade80" stroke-width="0.9"/>
+  <text x="488" y="208" font-family="-apple-system, sans-serif" font-size="9" font-weight="700" fill="#86efac" text-anchor="middle">LEADER</text>
+  <rect x="325" y="220" width="38" height="20" rx="3" fill="#d97706" opacity="0.25">
+    <animate attributeName="opacity" values="0.25;0.25;1;1;0.25;0.25" keyTimes="0;0.24;0.30;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+  </rect>
+  <text x="344" y="234" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#fffbeb" text-anchor="middle" opacity="0.25">
+    <animate attributeName="opacity" values="0.25;0.25;1;1;0.25;0.25" keyTimes="0;0.24;0.30;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+    E1
+  </text>
+  <text x="441" y="234" font-family="-apple-system, sans-serif" font-size="9.5" fill="#94a3b8" text-anchor="middle">handles R/W</text>
+
+  <!-- Order-events P0 (Replica) + Payment-events P0 (Leader) -->
+  <rect x="315" y="260" width="210" height="54" rx="5" fill="#202022" stroke="#64748b" stroke-dasharray="4 3" stroke-width="1.1"/>
+  <text x="325" y="277" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#cbd5e1">order-events : P0</text>
+  <rect x="461" y="265" width="54" height="16" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="0.9"/>
+  <text x="488" y="276" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">REPLICA</text>
+  <rect x="325" y="287" width="38" height="18" rx="3" fill="#1d4ed8" opacity="0.2">
+    <animate attributeName="opacity" values="0.2;0.2;1;1;0.2;0.2" keyTimes="0;0.48;0.54;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+  </rect>
+  <text x="344" y="299" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#dbeafe" text-anchor="middle" opacity="0.2">
+    <animate attributeName="opacity" values="0.2;0.2;1;1;0.2;0.2" keyTimes="0;0.48;0.54;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+    E0
+  </text>
+  <text x="441" y="299" font-family="-apple-system, sans-serif" font-size="9.5" fill="#7dd3fc" text-anchor="middle">replicated copy</text>
+
+  <text x="420" y="337" font-family="-apple-system, sans-serif" font-size="9.5" fill="#6b7280" text-anchor="middle">(payment-events P0 Leader also on cluster)</text>
+
+
+  <!-- ==================== BROKER 3 ==================== -->
+  <rect x="568" y="152" width="234" height="198" rx="8" fill="#1e1e1e" stroke="#4ade80" stroke-width="1.5"/>
+  <rect x="582" y="162" width="84" height="20" rx="4" fill="#14532d" stroke="#4ade80" stroke-width="1"/>
+  <text x="624" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#bbf7d0" text-anchor="middle">Broker 3</text>
+  <text x="786" y="176" font-family="-apple-system, sans-serif" font-size="9.5" fill="#9ca3af" text-anchor="end">Server #3</text>
+
+  <!-- Order-events P2 (Leader) -->
+  <rect x="580" y="192" width="210" height="58" rx="5" fill="#16281d" stroke="#4ade80" stroke-width="1.3">
+    <animate attributeName="fill" values="#16281d;#1c3c27;#16281d" keyTimes="0;0.46;1" dur="8s" repeatCount="indefinite"/>
+  </rect>
+  <text x="590" y="209" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#86efac">order-events : P2</text>
+  <rect x="726" y="197" width="54" height="16" rx="3" fill="#14532d" stroke="#4ade80" stroke-width="0.9"/>
+  <text x="753" y="208" font-family="-apple-system, sans-serif" font-size="9" font-weight="700" fill="#86efac" text-anchor="middle">LEADER</text>
+  <rect x="590" y="220" width="38" height="20" rx="3" fill="#16a34a" opacity="0.25">
+    <animate attributeName="opacity" values="0.25;0.25;1;1;0.25;0.25" keyTimes="0;0.38;0.44;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+  </rect>
+  <text x="609" y="234" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#f0fdf4" text-anchor="middle" opacity="0.25">
+    <animate attributeName="opacity" values="0.25;0.25;1;1;0.25;0.25" keyTimes="0;0.38;0.44;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+    E2
+  </text>
+  <text x="706" y="234" font-family="-apple-system, sans-serif" font-size="9.5" fill="#94a3b8" text-anchor="middle">handles R/W</text>
+
+  <!-- Order-events P1 (Replica) -->
+  <rect x="580" y="260" width="210" height="54" rx="5" fill="#202022" stroke="#64748b" stroke-dasharray="4 3" stroke-width="1.1"/>
+  <text x="590" y="277" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#cbd5e1">order-events : P1</text>
+  <rect x="726" y="265" width="54" height="16" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="0.9"/>
+  <text x="753" y="276" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">REPLICA</text>
+  <rect x="590" y="287" width="38" height="18" rx="3" fill="#d97706" opacity="0.2">
+    <animate attributeName="opacity" values="0.2;0.2;1;1;0.2;0.2" keyTimes="0;0.58;0.64;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+  </rect>
+  <text x="609" y="299" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#fef3c7" text-anchor="middle" opacity="0.2">
+    <animate attributeName="opacity" values="0.2;0.2;1;1;0.2;0.2" keyTimes="0;0.58;0.64;0.90;0.96;1" dur="8s" repeatCount="indefinite"/>
+    E1
+  </text>
+  <text x="706" y="299" font-family="-apple-system, sans-serif" font-size="9.5" fill="#7dd3fc" text-anchor="middle">replicated copy</text>
+
+  <text x="685" y="337" font-family="-apple-system, sans-serif" font-size="9.5" fill="#6b7280" text-anchor="middle">(Does NOT hold P0 or payments)</text>
+
+  <!-- Replication Arrows (Broker 1 -> Broker 2, Broker 2 -> Broker 3) -->
+  <path d="M 260,236 C 282,236 284,288 313,288" fill="none" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr-cyan)"/>
+  <text x="287" y="256" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#7dd3fc" text-anchor="middle" paint-order="stroke" stroke="#181c22" stroke-width="3">sync</text>
+
+  <path d="M 525,236 C 548,236 548,288 578,288" fill="none" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr-cyan)"/>
+  <text x="552" y="256" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#7dd3fc" text-anchor="middle" paint-order="stroke" stroke="#181c22" stroke-width="3">sync</text>
+
+  <!-- Producer -> Leaders arrows (drawn above cluster & broker borders) -->
+  <line x1="340" y1="100" x2="160" y2="149" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <line x1="420" y1="100" x2="420" y2="149" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+  <line x1="500" y1="100" x2="680" y2="149" stroke="#4ade80" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+
+  <!-- Animated Packets: Producer -> Leaders -->
+  <!-- E0 -> Broker 1 -->
+  <g opacity="0">
+    <rect x="-12" y="-8" width="24" height="16" rx="3" fill="#2563eb" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="0" y="3" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">E0</text>
+    <animateTransform attributeName="transform" type="translate" values="340,100; 160,150; 160,150" keyTimes="0;0.13;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.12;0.14;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <!-- E1 -> Broker 2 -->
+  <g opacity="0">
+    <rect x="-12" y="-8" width="24" height="16" rx="3" fill="#d97706" stroke="#fef3c7" stroke-width="1"/>
+    <text x="0" y="3" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">E1</text>
+    <animateTransform attributeName="transform" type="translate" values="420,100; 420,100; 420,150; 420,150" keyTimes="0;0.16;0.28;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.16;0.18;0.27;0.29;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <!-- E2 -> Broker 3 -->
+  <g opacity="0">
+    <rect x="-12" y="-8" width="24" height="16" rx="3" fill="#16a34a" stroke="#dcfce7" stroke-width="1"/>
+    <text x="0" y="3" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">E2</text>
+    <animateTransform attributeName="transform" type="translate" values="500,100; 500,100; 680,150; 680,150" keyTimes="0;0.30;0.42;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.30;0.32;0.41;0.43;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Animated Replication Pulses -->
+  <circle cx="260" cy="236" r="4.5" fill="#38bdf8" opacity="0">
+    <animate attributeName="cx" values="260;260;313;313" keyTimes="0;0.42;0.52;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="236;236;288;288" keyTimes="0;0.42;0.52;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.42;0.44;0.51;0.53;1" dur="8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="525" cy="236" r="4.5" fill="#38bdf8" opacity="0">
+    <animate attributeName="cx" values="525;525;578;578" keyTimes="0;0.52;0.62;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="236;236;288;288" keyTimes="0;0.52;0.62;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.52;0.54;0.61;0.63;1" dur="8s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Leaders -> Consumer Group arrows -->
+  <line x1="160" y1="350" x2="340" y2="392" stroke="#60a5fa" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <line x1="420" y1="350" x2="420" y2="392" stroke="#fbbf24" stroke-width="1.4" marker-end="url(#arr-amber)"/>
+  <line x1="680" y1="350" x2="500" y2="392" stroke="#4ade80" stroke-width="1.4" marker-end="url(#arr-green)"/>
+
+  <!-- Animated Consumer Fetch Pulses -->
+  <circle cx="160" cy="350" r="5" fill="#60a5fa" opacity="0">
+    <animate attributeName="cx" values="160;160;340;340" keyTimes="0;0.66;0.82;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="350;350;392;392" keyTimes="0;0.66;0.82;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.66;0.68;0.80;0.83;1" dur="8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="420" cy="350" r="5" fill="#fbbf24" opacity="0">
+    <animate attributeName="cy" values="350;350;392;392" keyTimes="0;0.66;0.82;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.66;0.68;0.80;0.83;1" dur="8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="680" cy="350" r="5" fill="#4ade80" opacity="0">
+    <animate attributeName="cx" values="680;680;500;500" keyTimes="0;0.66;0.82;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="350;350;392;392" keyTimes="0;0.66;0.82;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.66;0.68;0.80;0.83;1" dur="8s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Consumer Group Box -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">
+    <rect x="240" y="395" width="360" height="46" rx="6" fill="#1e1e1e" stroke="#4ade80" stroke-width="1.4"/>
+    <text x="420" y="415" font-size="13.5" font-weight="700" fill="#f3f4f6">Consumer Group (Parallel Reads)</text>
+    <text x="420" y="431" font-family="Consolas, monospace" font-size="10" fill="#86efac">reads P0 from B1, P1 from B2, P2 from B3 simultaneously</text>
+  </g>
+
+  <!-- Footer -->
+  <rect x="20" y="456" width="800" height="32" rx="6" fill="#17221b" stroke="#22c55e" stroke-width="1.1"/>
+  <text x="420" y="476" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#bbf7d0" text-anchor="middle">
+    <tspan font-weight="700" fill="#4ade80">✓ Benefits:</tspan> Horizontal scaling across servers  •  Fault tolerance (if Broker 1 dies, Broker 2 Replica promotes to Leader!)
+  </text>
+</svg>
