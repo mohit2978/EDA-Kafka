@@ -1,0 +1,184 @@
+<svg viewBox="0 0 840 544" width="840" height="544" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#60a5fa" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#f87171" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="840" height="544" fill="#1e1e1e"/>
+
+  <!-- Header -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <text x="420" y="25" font-size="16" font-weight="700" fill="#f3f4f6" text-anchor="middle">Kafka Rebalancing Scenarios — Topic: Orders (P0..P5) in Group G1</text>
+    <text x="420" y="42" font-size="11.5" fill="#9ca3af" text-anchor="middle">Initial balanced state: C1:{P0,P1}, C2:{P2,P3}, C3:{P4,P5} — partitions automatically rebalance when membership changes</text>
+  </g>
+
+  <!-- ==================== SCENARIO A: C4 JOINS ==================== -->
+  <rect x="20" y="54" width="800" height="142" rx="8" fill="#18202c" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="34" y="64" width="212" height="21" rx="4" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1"/>
+  <text x="140" y="78" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#dbeafe" text-anchor="middle">Scenario A: New Consumer Joins (C4)</text>
+  <text x="258" y="78" font-family="-apple-system, sans-serif" font-size="11" font-weight="600" fill="#93c5fd">C4 joins G1 → P5 moves from C3 to C4 to spread load</text>
+
+  <!-- Before A -->
+  <text x="38" y="106" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#94a3b8">BEFORE:</text>
+  <g font-family="Consolas, monospace" font-size="10.5" text-anchor="middle">
+    <rect x="38" y="114" width="66" height="56" rx="5" fill="#1e1e1e" stroke="#4ade80"/><text x="71" y="131" font-weight="700" fill="#86efac">C1</text><text x="71" y="147" fill="#e2e8f0">P0</text><text x="71" y="161" fill="#e2e8f0">P1</text>
+    <rect x="112" y="114" width="66" height="56" rx="5" fill="#1e1e1e" stroke="#4ade80"/><text x="145" y="131" font-weight="700" fill="#86efac">C2</text><text x="145" y="147" fill="#e2e8f0">P2</text><text x="145" y="161" fill="#e2e8f0">P3</text>
+    <rect x="186" y="114" width="66" height="56" rx="5" fill="#1e1e1e" stroke="#fbbf24"/><text x="219" y="131" font-weight="700" fill="#fde68a">C3</text><text x="219" y="147" fill="#e2e8f0">P4</text><text x="219" y="161" font-weight="700" fill="#93c5fd">P5</text>
+  </g>
+
+  <line x1="264" y1="142" x2="328" y2="142" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <text x="296" y="132" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#93c5fd" text-anchor="middle">Rebalance</text>
+
+  <!-- After A -->
+  <text x="342" y="106" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#93c5fd">AFTER (4 active consumers):</text>
+  <g font-family="Consolas, monospace" font-size="10.5" text-anchor="middle">
+    <rect x="342" y="114" width="66" height="56" rx="5" fill="#1e1e1e" stroke="#4ade80"/><text x="375" y="131" font-weight="700" fill="#86efac">C1</text><text x="375" y="147" fill="#e2e8f0">P0</text><text x="375" y="161" fill="#e2e8f0">P1</text>
+    <rect x="416" y="114" width="66" height="56" rx="5" fill="#1e1e1e" stroke="#4ade80"/><text x="449" y="131" font-weight="700" fill="#86efac">C2</text><text x="449" y="147" fill="#e2e8f0">P2</text><text x="449" y="161" fill="#e2e8f0">P3</text>
+    <rect x="490" y="114" width="66" height="56" rx="5" fill="#1e1e1e" stroke="#4ade80"/><text x="523" y="131" font-weight="700" fill="#86efac">C3</text><text x="523" y="147" fill="#e2e8f0">P4</text><text x="523" y="161" fill="#64748b">—</text>
+
+    <!-- C4 newly joined -->
+    <rect x="564" y="114" width="66" height="56" rx="5" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5" opacity="0.25">
+      <animate attributeName="opacity" values="0.25;1;1;0.25;0.25" keyTimes="0;0.22;0.88;0.96;1" dur="9s" repeatCount="indefinite"/>
+    </rect>
+    <text x="597" y="131" font-weight="700" fill="#dbeafe" opacity="0.25">
+      <animate attributeName="opacity" values="0.25;1;1;0.25;0.25" keyTimes="0;0.22;0.88;0.96;1" dur="9s" repeatCount="indefinite"/>
+      C4 (NEW)
+    </text>
+    <text x="597" y="152" font-weight="700" fill="#93c5fd" opacity="0.25">
+      <animate attributeName="opacity" values="0.25;1;1;0.25;0.25" keyTimes="0;0.26;0.88;0.96;1" dur="9s" repeatCount="indefinite"/>
+      P5 ✓
+    </text>
+  </g>
+  <text x="648" y="138" font-family="-apple-system, sans-serif" font-size="10.5" fill="#bfdbfe">• C4 gets P5</text>
+  <text x="648" y="156" font-family="-apple-system, sans-serif" font-size="10.5" fill="#9ca3af">• Load balanced</text>
+
+  <!-- Animated P5 packet moving from Before C3 -> After C4 -->
+  <g opacity="0">
+    <rect x="-13" y="-8" width="26" height="16" rx="3" fill="#2563eb" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="0" y="3" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">P5</text>
+    <animateTransform attributeName="transform" type="translate" values="219,160; 296,142; 597,152; 597,152" keyTimes="0;0.10;0.26;1" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.03;0.25;0.28;1" dur="9s" repeatCount="indefinite"/>
+  </g>
+
+
+  <!-- ==================== SCENARIO B: C2 LEAVES ==================== -->
+  <rect x="20" y="208" width="800" height="142" rx="8" fill="#231f17" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="34" y="218" width="224" height="21" rx="4" fill="#78350f" stroke="#fbbf24" stroke-width="1"/>
+  <text x="146" y="232" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#fef3c7" text-anchor="middle">Scenario B: Consumer Leaves (C2)</text>
+  <text x="270" y="232" font-family="-apple-system, sans-serif" font-size="11" font-weight="600" fill="#fde68a">C2 shuts down cleanly → P2 moves to C1, P3 moves to C3</text>
+
+  <!-- Before B -->
+  <text x="38" y="260" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#94a3b8">BEFORE:</text>
+  <g font-family="Consolas, monospace" font-size="10.5" text-anchor="middle">
+    <rect x="38" y="268" width="66" height="56" rx="5" fill="#1e1e1e" stroke="#4ade80"/><text x="71" y="285" font-weight="700" fill="#86efac">C1</text><text x="71" y="301" fill="#e2e8f0">P0</text><text x="71" y="315" fill="#e2e8f0">P1</text>
+    <rect x="112" y="268" width="66" height="56" rx="5" fill="#2b2012" stroke="#fbbf24" stroke-dasharray="3 2"/><text x="145" y="285" font-weight="700" fill="#fde68a">C2 (bye)</text><text x="145" y="301" font-weight="700" fill="#fbbf24">P2</text><text x="145" y="315" font-weight="700" fill="#fbbf24">P3</text>
+    <rect x="186" y="268" width="66" height="56" rx="5" fill="#1e1e1e" stroke="#4ade80"/><text x="219" y="285" font-weight="700" fill="#86efac">C3</text><text x="219" y="301" fill="#e2e8f0">P4</text><text x="219" y="315" fill="#e2e8f0">P5</text>
+  </g>
+
+  <line x1="264" y1="296" x2="328" y2="296" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+  <text x="296" y="286" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#fde68a" text-anchor="middle">Rebalance</text>
+
+  <!-- After B -->
+  <text x="342" y="260" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#fde68a">AFTER (2 remaining consumers):</text>
+  <g font-family="Consolas, monospace" font-size="10.5" text-anchor="middle">
+    <rect x="342" y="266" width="84" height="68" rx="5" fill="#1e1e1e" stroke="#4ade80" stroke-width="1.3"/>
+    <text x="384" y="282" font-weight="700" fill="#86efac">C1</text>
+    <text x="384" y="297" fill="#e2e8f0">P0, P1</text>
+    <text x="384" y="314" font-weight="700" fill="#fbbf24" opacity="0.25">
+      <animate attributeName="opacity" values="0.25;0.25;1;1;0.25" keyTimes="0;0.48;0.56;0.88;1" dur="9s" repeatCount="indefinite"/>
+      + P2 ✓
+    </text>
+
+    <rect x="442" y="266" width="84" height="68" rx="5" fill="#1e1e1e" stroke="#4ade80" stroke-width="1.3"/>
+    <text x="484" y="282" font-weight="700" fill="#86efac">C3</text>
+    <text x="484" y="297" fill="#e2e8f0">P4, P5</text>
+    <text x="484" y="314" font-weight="700" fill="#fbbf24" opacity="0.25">
+      <animate attributeName="opacity" values="0.25;0.25;1;1;0.25" keyTimes="0;0.48;0.56;0.88;1" dur="9s" repeatCount="indefinite"/>
+      + P3 ✓
+    </text>
+  </g>
+  <text x="546" y="292" font-family="-apple-system, sans-serif" font-size="10.5" fill="#fef3c7">• C2's partitions redistributed evenly</text>
+  <text x="546" y="310" font-family="-apple-system, sans-serif" font-size="10.5" fill="#9ca3af">• Each remaining consumer takes 3</text>
+
+  <!-- Animated P2 & P3 packets moving from C2 -> C1 & C3 -->
+  <g opacity="0">
+    <rect x="-13" y="-8" width="26" height="16" rx="3" fill="#d97706" stroke="#fef3c7" stroke-width="1"/>
+    <text x="0" y="3" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">P2</text>
+    <animateTransform attributeName="transform" type="translate" values="145,300; 145,300; 296,296; 384,312; 384,312" keyTimes="0;0.33;0.43;0.56;1" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.33;0.36;0.55;0.58;1" dur="9s" repeatCount="indefinite"/>
+  </g>
+  <g opacity="0">
+    <rect x="-13" y="-8" width="26" height="16" rx="3" fill="#d97706" stroke="#fef3c7" stroke-width="1"/>
+    <text x="0" y="3" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">P3</text>
+    <animateTransform attributeName="transform" type="translate" values="145,315; 145,315; 296,296; 484,312; 484,312" keyTimes="0;0.35;0.45;0.58;1" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.35;0.38;0.57;0.60;1" dur="9s" repeatCount="indefinite"/>
+  </g>
+
+
+  <!-- ==================== SCENARIO C: C3 CRASHES ==================== -->
+  <rect x="20" y="362" width="800" height="142" rx="8" fill="#241b1b" stroke="#ef4444" stroke-width="1.5"/>
+  <rect x="34" y="372" width="224" height="21" rx="4" fill="#7f1d1d" stroke="#f87171" stroke-width="1"/>
+  <text x="146" y="386" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#fecaca" text-anchor="middle">Scenario C: Consumer Crashes (C3)</text>
+  <text x="270" y="386" font-family="-apple-system, sans-serif" font-size="11" font-weight="600" fill="#fca5a5">Session timeout expires → C3 marked dead → P4, P5 rescued by C1 &amp; C2</text>
+
+  <!-- Before C -->
+  <text x="38" y="414" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#94a3b8">BEFORE:</text>
+  <g font-family="Consolas, monospace" font-size="10.5" text-anchor="middle">
+    <rect x="38" y="422" width="66" height="56" rx="5" fill="#1e1e1e" stroke="#4ade80"/><text x="71" y="439" font-weight="700" fill="#86efac">C1</text><text x="71" y="455" fill="#e2e8f0">P0</text><text x="71" y="469" fill="#e2e8f0">P1</text>
+    <rect x="112" y="422" width="66" height="56" rx="5" fill="#1e1e1e" stroke="#4ade80"/><text x="145" y="439" font-weight="700" fill="#86efac">C2</text><text x="145" y="455" fill="#e2e8f0">P2</text><text x="145" y="469" fill="#e2e8f0">P3</text>
+    <rect x="186" y="422" width="66" height="56" rx="5" fill="#3b1515" stroke="#ef4444" stroke-width="1.3"/><text x="219" y="439" font-weight="700" fill="#fca5a5">C3 ✗</text><text x="219" y="455" font-weight="700" fill="#f87171">P4</text><text x="219" y="469" font-weight="700" fill="#f87171">P5</text>
+  </g>
+
+  <line x1="264" y1="450" x2="328" y2="450" stroke="#f87171" stroke-width="1.5" marker-end="url(#arr-red)"/>
+  <text x="296" y="440" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#fca5a5" text-anchor="middle">Timeout</text>
+
+  <!-- After C -->
+  <text x="342" y="414" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#fca5a5">AFTER (2 surviving consumers):</text>
+  <g font-family="Consolas, monospace" font-size="10.5" text-anchor="middle">
+    <rect x="342" y="420" width="84" height="68" rx="5" fill="#1e1e1e" stroke="#4ade80" stroke-width="1.3"/>
+    <text x="384" y="436" font-weight="700" fill="#86efac">C1</text>
+    <text x="384" y="451" fill="#e2e8f0">P0, P1</text>
+    <text x="384" y="468" font-weight="700" fill="#f87171" opacity="0.25">
+      <animate attributeName="opacity" values="0.25;0.25;1;1;0.25" keyTimes="0;0.80;0.88;0.96;1" dur="9s" repeatCount="indefinite"/>
+      + P4 ✓
+    </text>
+
+    <rect x="442" y="420" width="84" height="68" rx="5" fill="#1e1e1e" stroke="#4ade80" stroke-width="1.3"/>
+    <text x="484" y="436" font-weight="700" fill="#86efac">C2</text>
+    <text x="484" y="451" fill="#e2e8f0">P2, P3</text>
+    <text x="484" y="468" font-weight="700" fill="#f87171" opacity="0.25">
+      <animate attributeName="opacity" values="0.25;0.25;1;1;0.25" keyTimes="0;0.80;0.88;0.96;1" dur="9s" repeatCount="indefinite"/>
+      + P5 ✓
+    </text>
+  </g>
+  <text x="546" y="446" font-family="-apple-system, sans-serif" font-size="10.5" fill="#fecaca">• Zero data abandoned when C3 dies</text>
+  <text x="546" y="464" font-family="-apple-system, sans-serif" font-size="10.5" fill="#9ca3af">• C1 &amp; C2 resume from committed offsets</text>
+
+  <!-- Animated P4 & P5 packets rescued from C3 -> C1 & C2 -->
+  <g opacity="0">
+    <rect x="-13" y="-8" width="26" height="16" rx="3" fill="#dc2626" stroke="#fecaca" stroke-width="1"/>
+    <text x="0" y="3" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">P4</text>
+    <animateTransform attributeName="transform" type="translate" values="219,455; 219,455; 296,450; 384,466; 384,466" keyTimes="0;0.66;0.76;0.88;1" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.66;0.69;0.87;0.90;1" dur="9s" repeatCount="indefinite"/>
+  </g>
+  <g opacity="0">
+    <rect x="-13" y="-8" width="26" height="16" rx="3" fill="#dc2626" stroke="#fecaca" stroke-width="1"/>
+    <text x="0" y="3" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">P5</text>
+    <animateTransform attributeName="transform" type="translate" values="219,469; 219,469; 296,450; 484,466; 484,466" keyTimes="0;0.68;0.78;0.90;1" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.68;0.71;0.89;0.92;1" dur="9s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Footer -->
+  <rect x="20" y="510" width="800" height="24" rx="5" fill="#262626" stroke="#404040" stroke-width="1"/>
+  <text x="420" y="526" font-family="-apple-system, sans-serif" font-size="10.5" fill="#e5e7eb" text-anchor="middle">
+    Rebalancing also triggers if the topic's <tspan font-weight="700" fill="#93c5fd">partition count increases</tspan> or via manual admin trigger
+  </text>
+</svg>

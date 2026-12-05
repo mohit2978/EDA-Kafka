@@ -1,0 +1,175 @@
+<svg viewBox="0 0 840 532" width="840" height="532" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-red" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#f87171" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#4ade80" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#60a5fa" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="840" height="532" fill="#1e1e1e"/>
+
+  <!-- Header -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <text x="420" y="25" font-size="16" font-weight="700" fill="#f3f4f6" text-anchor="middle">Why Partition Assignments in a Consumer Group Are Mutually Exclusive</text>
+    <text x="420" y="42" font-size="11.5" fill="#9ca3af" text-anchor="middle">Offsets are stored per (Consumer Group, Topic, Partition) — NOT per Consumer</text>
+  </g>
+
+  <!-- ==================== PANEL 1: INVALID (SHARED PARTITION) ==================== -->
+  <rect x="20" y="54" width="800" height="214" rx="8" fill="#241b1b" stroke="#ef4444" stroke-width="1.5"/>
+  <rect x="34" y="64" width="236" height="21" rx="4" fill="#7f1d1d" stroke="#f87171" stroke-width="1"/>
+  <text x="152" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#fecaca" text-anchor="middle">✗ NOT ALLOWED: Both C1 &amp; C2 read P0</text>
+  <text x="282" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#fca5a5">Offset conflict! Group A only has ONE offset slot for Partition 0</text>
+
+  <!-- Partition 0 Box -->
+  <rect x="36" y="102" width="234" height="122" rx="6" fill="#1e1e1e" stroke="#60a5fa" stroke-width="1.3"/>
+  <text x="153" y="122" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#93c5fd" text-anchor="middle">Topic: orders → Partition 0</text>
+  <g font-family="Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">
+    <rect x="48" y="136" width="32" height="26" rx="3" fill="#1e293b" stroke="#475569"/><text x="64" y="153" fill="#94a3b8">0</text>
+    <rect x="84" y="136" width="32" height="26" rx="3" fill="#1e293b" stroke="#475569"/><text x="100" y="153" fill="#94a3b8">1</text>
+    <rect x="120" y="136" width="32" height="26" rx="3" fill="#7c2d12" stroke="#fb923c" stroke-width="1.3"/><text x="136" y="153" fill="#ffedd5">2</text>
+    <rect x="156" y="136" width="32" height="26" rx="3" fill="#1e293b" stroke="#475569"/><text x="172" y="153" fill="#94a3b8">3</text>
+    <rect x="192" y="136" width="32" height="26" rx="3" fill="#1e293b" stroke="#475569"/><text x="208" y="153" fill="#94a3b8">4</text>
+    <rect x="228" y="136" width="32" height="26" rx="3" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.3"/><text x="244" y="153" fill="#dbeafe">5</text>
+  </g>
+  <text x="136" y="178" font-family="-apple-system, sans-serif" font-size="9.5" fill="#fdba74" text-anchor="middle">C1 here</text>
+  <text x="244" y="178" font-family="-apple-system, sans-serif" font-size="9.5" fill="#93c5fd" text-anchor="middle">C2 here</text>
+  <text x="153" y="206" font-family="-apple-system, sans-serif" font-size="10" fill="#fca5a5" text-anchor="middle">Both read same partition at different speeds!</text>
+
+  <!-- Consumer Group A (Conflict) -->
+  <rect x="330" y="96" width="196" height="134" rx="6" fill="#1e1e1e" stroke="#f87171" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="428" y="114" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#fca5a5" text-anchor="middle">Consumer Group A</text>
+
+  <!-- C1 (slow) -->
+  <rect x="348" y="124" width="160" height="40" rx="5" fill="#2a1e17" stroke="#fb923c" stroke-width="1.2"/>
+  <text x="428" y="141" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#fed7aa" text-anchor="middle">Consumer C1 (Slow)</text>
+  <text x="428" y="156" font-family="Consolas, monospace" font-size="10" fill="#fdba74" text-anchor="middle">reading offset = 2</text>
+
+  <!-- C2 (fast) -->
+  <rect x="348" y="176" width="160" height="40" rx="5" fill="#172436" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="428" y="193" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#bfdbfe" text-anchor="middle">Consumer C2 (Fast)</text>
+  <text x="428" y="208" font-family="Consolas, monospace" font-size="10" fill="#93c5fd" text-anchor="middle">reading offset = 5</text>
+
+  <!-- Arrows P0 -> C1 & C2 -->
+  <line x1="270" y1="144" x2="344" y2="144" stroke="#fb923c" stroke-width="1.3" marker-end="url(#arr-amber)"/>
+  <line x1="270" y1="196" x2="344" y2="196" stroke="#60a5fa" stroke-width="1.3" marker-end="url(#arr-blue)"/>
+
+  <!-- __consumer_offsets Conflict Box -->
+  <rect x="578" y="102" width="224" height="122" rx="6" fill="#1e1e1e" stroke="#ef4444" stroke-width="1.5">
+    <animate attributeName="stroke" values="#ef4444;#f87171;#ef4444" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite"/>
+  </rect>
+  <text x="690" y="122" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#fecaca" text-anchor="middle">__consumer_offsets</text>
+  <text x="690" y="138" font-family="Consolas, monospace" font-size="9.5" fill="#9ca3af" text-anchor="middle">key: (group-A, orders, P0)</text>
+
+  <!-- Single Offset Slot fighting between 5 and 2 -->
+  <rect x="600" y="148" width="180" height="36" rx="4" fill="#450a0a" stroke="#ef4444" stroke-width="1.3"/>
+  <text x="690" y="170" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#fde68a" text-anchor="middle">
+    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.42;0.48;0.92;1" dur="6s" repeatCount="indefinite"/>
+    offset = 5 ?? (C2)
+  </text>
+  <text x="690" y="170" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#fdba74" text-anchor="middle" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.44;0.50;0.90;1" dur="6s" repeatCount="indefinite"/>
+    offset = 2 ?? (C1)
+  </text>
+
+  <text x="690" y="201" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#fca5a5" text-anchor="middle">Which offset should Kafka save?</text>
+  <text x="690" y="214" font-family="-apple-system, sans-serif" font-size="9" fill="#f87171" text-anchor="middle">Save 5 → data loss!  |  Save 2 → duplicates!</text>
+
+  <!-- Animated conflicting commits C1 & C2 -> __consumer_offsets -->
+  <line x1="508" y1="144" x2="574" y2="160" stroke="#fb923c" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr-amber)"/>
+  <line x1="508" y1="196" x2="574" y2="174" stroke="#60a5fa" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr-blue)"/>
+
+  <g opacity="0">
+    <rect x="-15" y="-8" width="30" height="16" rx="3" fill="#2563eb" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="0" y="3" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">off:5</text>
+    <animateTransform attributeName="transform" type="translate" values="508,196; 595,168; 595,168" keyTimes="0;0.30;1" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.04;0.28;0.34;1" dur="6s" repeatCount="indefinite"/>
+  </g>
+  <g opacity="0">
+    <rect x="-15" y="-8" width="30" height="16" rx="3" fill="#ea580c" stroke="#fed7aa" stroke-width="1"/>
+    <text x="0" y="3" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">off:2</text>
+    <animateTransform attributeName="transform" type="translate" values="508,144; 508,144; 595,164; 595,164" keyTimes="0;0.36;0.54;1" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.36;0.40;0.52;0.58;1" dur="6s" repeatCount="indefinite"/>
+  </g>
+
+  <text x="420" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#fca5a5" text-anchor="middle">✗ Two consumers in the same group reading P0 causes offset overwrites, duplicates, and broken ordering</text>
+
+
+  <!-- ==================== PANEL 2: VALID (MUTUALLY EXCLUSIVE) ==================== -->
+  <rect x="20" y="278" width="800" height="204" rx="8" fill="#17221b" stroke="#22c55e" stroke-width="1.5"/>
+  <rect x="34" y="288" width="296" height="21" rx="4" fill="#14532d" stroke="#4ade80" stroke-width="1"/>
+  <text x="182" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#bbf7d0" text-anchor="middle">✓ KAFKA RULE: Mutually Exclusive (P(C1) ∩ P(C2) = ∅)</text>
+  <text x="342" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#86efac">Each partition is owned by at most ONE consumer in the group</text>
+
+  <!-- Partitions P0 and P1 -->
+  <g font-family="-apple-system, sans-serif">
+    <rect x="36" y="324" width="204" height="50" rx="5" fill="#1e1e1e" stroke="#60a5fa" stroke-width="1.3"/>
+    <text x="138" y="344" font-size="12" font-weight="700" fill="#93c5fd" text-anchor="middle">Partition 0 (orders-0)</text>
+    <text x="138" y="362" font-family="Consolas, monospace" font-size="10" fill="#cbd5e1" text-anchor="middle">owned ONLY by C1</text>
+
+    <rect x="36" y="388" width="204" height="50" rx="5" fill="#1e1e1e" stroke="#4ade80" stroke-width="1.3"/>
+    <text x="138" y="408" font-size="12" font-weight="700" fill="#86efac" text-anchor="middle">Partition 1 (orders-1)</text>
+    <text x="138" y="426" font-family="Consolas, monospace" font-size="10" fill="#cbd5e1" text-anchor="middle">owned ONLY by C2</text>
+  </g>
+
+  <!-- Exclusive 1-to-1 Arrows -->
+  <line x1="240" y1="349" x2="326" y2="349" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <line x1="240" y1="413" x2="326" y2="413" stroke="#4ade80" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <!-- Consumer Group A (Clean) -->
+  <rect x="330" y="318" width="196" height="128" rx="6" fill="#1e1e1e" stroke="#4ade80" stroke-width="1.3"/>
+  <text x="428" y="335" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#86efac" text-anchor="middle">Consumer Group A (Disjoint!)</text>
+
+  <rect x="348" y="342" width="160" height="38" rx="5" fill="#172436" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="428" y="358" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#bfdbfe" text-anchor="middle">C1  →  { P0 }</text>
+  <text x="428" y="373" font-family="Consolas, monospace" font-size="9.5" fill="#93c5fd" text-anchor="middle">tracks P0 cleanly</text>
+
+  <rect x="348" y="394" width="160" height="38" rx="5" fill="#16281d" stroke="#4ade80" stroke-width="1.2"/>
+  <text x="428" y="410" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#bbf7d0" text-anchor="middle">C2  →  { P1 }</text>
+  <text x="428" y="425" font-family="Consolas, monospace" font-size="9.5" fill="#86efac" text-anchor="middle">tracks P1 cleanly</text>
+
+  <!-- Commit Arrows to __consumer_offsets -->
+  <line x1="508" y1="361" x2="574" y2="361" stroke="#60a5fa" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <line x1="508" y1="413" x2="574" y2="413" stroke="#4ade80" stroke-width="1.4" marker-end="url(#arr-green)"/>
+
+  <!-- __consumer_offsets Clean Map -->
+  <rect x="578" y="318" width="224" height="128" rx="6" fill="#1e1e1e" stroke="#4ade80" stroke-width="1.4"/>
+  <text x="690" y="336" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#bbf7d0" text-anchor="middle">__consumer_offsets</text>
+
+  <!-- Entry P0 -->
+  <rect x="592" y="346" width="196" height="36" rx="4" fill="#172436" stroke="#60a5fa" stroke-width="1.1"/>
+  <text x="690" y="361" font-family="Consolas, monospace" font-size="9.5" fill="#93c5fd" text-anchor="middle">(group-A, orders, P0)</text>
+  <text x="690" y="376" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#eff6ff" text-anchor="middle">offset = 3  ✓ (from C1)</text>
+
+  <!-- Entry P1 -->
+  <rect x="592" y="394" width="196" height="36" rx="4" fill="#16281d" stroke="#4ade80" stroke-width="1.1"/>
+  <text x="690" y="409" font-family="Consolas, monospace" font-size="9.5" fill="#86efac" text-anchor="middle">(group-A, orders, P1)</text>
+  <text x="690" y="424" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#f0fdf4" text-anchor="middle">offset = 4  ✓ (from C2)</text>
+
+  <!-- Animated clean pulses in Panel 2 -->
+  <circle cx="240" cy="349" r="4.5" fill="#60a5fa" opacity="0">
+    <animate attributeName="cx" values="240;344;512;588;588" keyTimes="0;0.24;0.42;0.66;1" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="349;349;361;361;361" keyTimes="0;0.24;0.42;0.66;1" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.04;0.60;0.68;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="240" cy="413" r="4.5" fill="#4ade80" opacity="0">
+    <animate attributeName="cx" values="240;240;344;512;588;588" keyTimes="0;0.14;0.38;0.56;0.80;1" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.14;0.18;0.74;0.82;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+
+  <text x="420" y="468" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#86efac" text-anchor="middle">✓ Partition(C1) ∩ Partition(C2) = ∅  →  1 writer per partition offset, zero ambiguity, ordered reads!</text>
+
+  <!-- Footer -->
+  <rect x="20" y="492" width="800" height="30" rx="6" fill="#262626" stroke="#404040" stroke-width="1"/>
+  <text x="420" y="511" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#e5e7eb" text-anchor="middle">
+    <tspan font-weight="700" fill="#fde68a">Note:</tspan> 1 consumer CAN read multiple partitions (C1 → {P0, P1}), and a DIFFERENT group (Group B) CAN read P0 independently!
+  </text>
+</svg>

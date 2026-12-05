@@ -1,0 +1,203 @@
+<svg viewBox="0 0 840 538" width="840" height="538" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#4ade80" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="840" height="538" fill="#1e1e1e"/>
+
+  <!-- Header -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <text x="420" y="25" font-size="16" font-weight="700" fill="#f3f4f6" text-anchor="middle">Each Consumer Group Maintains Partition-Wise Offsets Independently</text>
+    <text x="420" y="42" font-size="11.5" fill="#9ca3af" text-anchor="middle">Offsets are NOT global — Kafka stores them per (Consumer Group, Topic, Partition) inside __consumer_offsets</text>
+  </g>
+
+  <!-- ==================== TOP: TOPIC ORDERS (P0, P1, P2) ==================== -->
+  <rect x="20" y="54" width="800" height="120" rx="8" fill="#181c22" stroke="#60a5fa" stroke-width="1.4"/>
+  <text x="420" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#93c5fd" text-anchor="middle">Topic: Orders (Shared 3 Partitions)</text>
+
+  <!-- Legend pills inside Topic box -->
+  <g font-family="-apple-system, sans-serif" font-size="10" font-weight="700">
+    <circle cx="52" cy="70" r="4.5" fill="#4ade80"/>
+    <text x="62" y="73" fill="#86efac">Group-A pointer (next offset)</text>
+    <circle cx="634" cy="70" r="4.5" fill="#fbbf24"/>
+    <text x="644" y="73" fill="#fde68a">Group-B pointer (next offset)</text>
+  </g>
+
+  <!-- P0 Strip (x=38..276) -->
+  <text x="157" y="94" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Partition P0</text>
+  <g font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">
+    <rect x="49" y="110" width="32" height="26" rx="3" fill="#1e293b" stroke="#475569"/><text x="65" y="127" fill="#e2e8f0">0</text>
+    <rect x="85" y="110" width="32" height="26" rx="3" fill="#1e293b" stroke="#475569"/><text x="101" y="127" fill="#e2e8f0">1</text>
+    <rect x="121" y="110" width="32" height="26" rx="3" fill="#1e293b" stroke="#475569"/><text x="137" y="127" fill="#e2e8f0">2</text>
+    <rect x="157" y="110" width="32" height="26" rx="3" fill="#14532d" stroke="#4ade80" stroke-width="1.3"/><text x="173" y="127" fill="#bbf7d0">3</text>
+    <rect x="193" y="110" width="32" height="26" rx="3" fill="#1e293b" stroke="#475569"/><text x="209" y="127" fill="#94a3b8">4</text>
+    <rect x="229" y="110" width="32" height="26" rx="3" fill="#1e293b" stroke="#475569"/><text x="245" y="127" fill="#94a3b8">5</text>
+  </g>
+  <!-- Group-A pointer on P0: advances 0 -> 3 -->
+  <g>
+    <polygon points="0,0 -5,-7 5,-7" fill="#4ade80"/>
+    <text x="0" y="-9" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#86efac" text-anchor="middle">A</text>
+    <animateTransform attributeName="transform" type="translate" values="65,109; 101,109; 137,109; 173,109; 173,109" keyTimes="0;0.15;0.30;0.45;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <!-- Group-B pointer on P0: advances 0 -> 1 -->
+  <g>
+    <polygon points="0,0 -5,7 5,7" fill="#fbbf24"/>
+    <text x="0" y="17" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#fde68a" text-anchor="middle">B</text>
+    <animateTransform attributeName="transform" type="translate" values="65,137; 101,137; 101,137" keyTimes="0;0.25;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- P1 Strip (x=302..538) -->
+  <text x="420" y="94" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Partition P1</text>
+  <g font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">
+    <rect x="312" y="110" width="32" height="26" rx="3" fill="#1e293b" stroke="#475569"/><text x="328" y="127" fill="#e2e8f0">0</text>
+    <rect x="348" y="110" width="32" height="26" rx="3" fill="#1e293b" stroke="#475569"/><text x="364" y="127" fill="#e2e8f0">1</text>
+    <rect x="384" y="110" width="32" height="26" rx="3" fill="#1e293b" stroke="#475569"/><text x="400" y="127" fill="#e2e8f0">2</text>
+    <rect x="420" y="110" width="32" height="26" rx="3" fill="#78350f" stroke="#fbbf24" stroke-width="1.3"/><text x="436" y="127" fill="#fef3c7">3</text>
+    <rect x="456" y="110" width="32" height="26" rx="3" fill="#1e293b" stroke="#475569"/><text x="472" y="127" fill="#e2e8f0">4</text>
+    <rect x="492" y="110" width="32" height="26" rx="3" fill="#14532d" stroke="#4ade80" stroke-width="1.3"/><text x="508" y="127" fill="#bbf7d0">5</text>
+  </g>
+  <!-- Group-A pointer on P1: advances 0 -> 5 -->
+  <g>
+    <polygon points="0,0 -5,-7 5,-7" fill="#4ade80"/>
+    <text x="0" y="-9" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#86efac" text-anchor="middle">A</text>
+    <animateTransform attributeName="transform" type="translate" values="328,109; 400,109; 472,109; 508,109; 508,109" keyTimes="0;0.20;0.40;0.60;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <!-- Group-B pointer on P1: advances 0 -> 3 -->
+  <g>
+    <polygon points="0,0 -5,7 5,7" fill="#fbbf24"/>
+    <text x="0" y="17" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#fde68a" text-anchor="middle">B</text>
+    <animateTransform attributeName="transform" type="translate" values="328,137; 364,137; 400,137; 436,137; 436,137" keyTimes="0;0.18;0.34;0.50;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- P2 Strip (x=564..802) -->
+  <text x="683" y="94" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">Partition P2</text>
+  <g font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">
+    <rect x="575" y="110" width="32" height="26" rx="3" fill="#1e293b" stroke="#475569"/><text x="591" y="127" fill="#e2e8f0">0</text>
+    <rect x="611" y="110" width="32" height="26" rx="3" fill="#1e293b" stroke="#475569"/><text x="627" y="127" fill="#e2e8f0">1</text>
+    <rect x="647" y="110" width="32" height="26" rx="3" fill="#14532d" stroke="#4ade80" stroke-width="1.3"/><text x="663" y="127" fill="#bbf7d0">2</text>
+    <rect x="683" y="110" width="32" height="26" rx="3" fill="#1e293b" stroke="#475569"/><text x="699" y="127" fill="#e2e8f0">3</text>
+    <rect x="719" y="110" width="32" height="26" rx="3" fill="#78350f" stroke="#fbbf24" stroke-width="1.3"/><text x="735" y="127" fill="#fef3c7">4</text>
+    <rect x="755" y="110" width="32" height="26" rx="3" fill="#1e293b" stroke="#475569"/><text x="771" y="127" fill="#94a3b8">5</text>
+  </g>
+  <!-- Group-A pointer on P2: advances 0 -> 2 -->
+  <g>
+    <polygon points="0,0 -5,-7 5,-7" fill="#4ade80"/>
+    <text x="0" y="-9" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#86efac" text-anchor="middle">A</text>
+    <animateTransform attributeName="transform" type="translate" values="591,109; 627,109; 663,109; 663,109" keyTimes="0;0.22;0.44;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <!-- Group-B pointer on P2: advances 0 -> 4 -->
+  <g>
+    <polygon points="0,0 -5,7 5,7" fill="#fbbf24"/>
+    <text x="0" y="17" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#fde68a" text-anchor="middle">B</text>
+    <animateTransform attributeName="transform" type="translate" values="591,137; 663,137; 699,137; 735,137; 735,137" keyTimes="0;0.24;0.42;0.58;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Feed arrows from Topic -> Group A & Group B -->
+  <line x1="214" y1="174" x2="214" y2="202" stroke="#4ade80" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <line x1="626" y1="174" x2="626" y2="202" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+
+  <!-- Animated flow dots from Topic -> Groups -->
+  <circle cx="214" cy="176" r="4.5" fill="#4ade80" opacity="0">
+    <animate attributeName="cy" values="176;202;202" keyTimes="0;0.30;1" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.05;0.25;0.35;1" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="626" cy="176" r="4.5" fill="#fbbf24" opacity="0">
+    <animate attributeName="cy" values="176;176;202;202" keyTimes="0;0.20;0.50;1" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.20;0.25;0.45;0.55;1" dur="4s" repeatCount="indefinite"/>
+  </circle>
+
+
+  <!-- ==================== LEFT PANEL: GROUP-A ==================== -->
+  <rect x="20" y="206" width="380" height="278" rx="8" fill="#17221b" stroke="#22c55e" stroke-width="1.5"/>
+  <rect x="34" y="216" width="166" height="22" rx="4" fill="#14532d" stroke="#4ade80" stroke-width="1"/>
+  <text x="117" y="231" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#bbf7d0" text-anchor="middle">Consumer Group: Group-A</text>
+  <text x="212" y="231" font-family="-apple-system, sans-serif" font-size="10.5" fill="#86efac">Consumers: A1, A2</text>
+  <text x="210" y="254" font-family="-apple-system, sans-serif" font-size="10.5" fill="#cbd5e1" text-anchor="middle">e.g. Order Processing Service (reads at its own speed)</text>
+
+  <!-- Group-A Committed Offsets Table -->
+  <rect x="38" y="266" width="344" height="148" rx="6" fill="#1e1e1e" stroke="#4ade80" stroke-width="1.2"/>
+  <text x="210" y="285" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#bbf7d0" text-anchor="middle">Offsets Committed by Group-A</text>
+
+  <rect x="52" y="295" width="316" height="24" fill="#14532d" stroke="#22c55e" stroke-width="0.9"/>
+  <text x="148" y="311" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#f0fdf4" text-anchor="middle">Key: (Group, Topic, Part)</text>
+  <text x="314" y="311" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#f0fdf4" text-anchor="middle">Next Offset</text>
+
+  <g font-family="Consolas, monospace" font-size="10.5">
+    <rect x="52" y="319" width="316" height="28" fill="#1b2620" stroke="#334155" stroke-width="0.8">
+      <animate attributeName="fill" values="#1b2620;#1e3a29;#1b2620" keyTimes="0;0.48;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="148" y="337" fill="#cbd5e1" text-anchor="middle">(Group-A, Orders, P0)</text>
+    <text x="314" y="337" font-weight="700" fill="#4ade80" text-anchor="middle">3</text>
+
+    <rect x="52" y="347" width="316" height="28" fill="#1b2620" stroke="#334155" stroke-width="0.8">
+      <animate attributeName="fill" values="#1b2620;#1e3a29;#1b2620" keyTimes="0;0.64;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="148" y="365" fill="#cbd5e1" text-anchor="middle">(Group-A, Orders, P1)</text>
+    <text x="314" y="365" font-weight="700" fill="#4ade80" text-anchor="middle">5</text>
+
+    <rect x="52" y="375" width="316" height="28" fill="#1b2620" stroke="#334155" stroke-width="0.8">
+      <animate attributeName="fill" values="#1b2620;#1e3a29;#1b2620" keyTimes="0;0.48;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="148" y="393" fill="#cbd5e1" text-anchor="middle">(Group-A, Orders, P2)</text>
+    <text x="314" y="393" font-weight="700" fill="#4ade80" text-anchor="middle">2</text>
+  </g>
+
+  <text x="210" y="434" font-family="-apple-system, sans-serif" font-size="10.5" fill="#86efac" text-anchor="middle">P0 read 0..2 (next 3)  •  P1 read 0..4 (next 5)  •  P2 read 0..1 (next 2)</text>
+  <text x="210" y="454" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#bbf7d0" text-anchor="middle">✓ Commits here do NOT change Group-B!</text>
+
+
+  <!-- ==================== RIGHT PANEL: GROUP-B ==================== -->
+  <rect x="440" y="206" width="380" height="278" rx="8" fill="#231f17" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="454" y="216" width="166" height="22" rx="4" fill="#78350f" stroke="#fbbf24" stroke-width="1"/>
+  <text x="537" y="231" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#fef3c7" text-anchor="middle">Consumer Group: Group-B</text>
+  <text x="632" y="231" font-family="-apple-system, sans-serif" font-size="10.5" fill="#fde68a">Consumers: B1, B2, B3</text>
+  <text x="630" y="254" font-family="-apple-system, sans-serif" font-size="10.5" fill="#cbd5e1" text-anchor="middle">e.g. Analytics / Reporting (reads same topic independently)</text>
+
+  <!-- Group-B Committed Offsets Table -->
+  <rect x="458" y="266" width="344" height="148" rx="6" fill="#1e1e1e" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="630" y="285" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#fef3c7" text-anchor="middle">Offsets Committed by Group-B</text>
+
+  <rect x="472" y="295" width="316" height="24" fill="#78350f" stroke="#f59e0b" stroke-width="0.9"/>
+  <text x="568" y="311" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#fffbeb" text-anchor="middle">Key: (Group, Topic, Part)</text>
+  <text x="734" y="311" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#fffbeb" text-anchor="middle">Next Offset</text>
+
+  <g font-family="Consolas, monospace" font-size="10.5">
+    <rect x="472" y="319" width="316" height="28" fill="#242019" stroke="#334155" stroke-width="0.8">
+      <animate attributeName="fill" values="#242019;#3d2f14;#242019" keyTimes="0;0.30;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="568" y="337" fill="#cbd5e1" text-anchor="middle">(Group-B, Orders, P0)</text>
+    <text x="734" y="337" font-weight="700" fill="#fbbf24" text-anchor="middle">1</text>
+
+    <rect x="472" y="347" width="316" height="28" fill="#242019" stroke="#334155" stroke-width="0.8">
+      <animate attributeName="fill" values="#242019;#3d2f14;#242019" keyTimes="0;0.54;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="568" y="365" fill="#cbd5e1" text-anchor="middle">(Group-B, Orders, P1)</text>
+    <text x="734" y="365" font-weight="700" fill="#fbbf24" text-anchor="middle">3</text>
+
+    <rect x="472" y="375" width="316" height="28" fill="#242019" stroke="#334155" stroke-width="0.8">
+      <animate attributeName="fill" values="#242019;#3d2f14;#242019" keyTimes="0;0.62;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="568" y="393" fill="#cbd5e1" text-anchor="middle">(Group-B, Orders, P2)</text>
+    <text x="734" y="393" font-weight="700" fill="#fbbf24" text-anchor="middle">4</text>
+  </g>
+
+  <text x="630" y="434" font-family="-apple-system, sans-serif" font-size="10.5" fill="#fde68a" text-anchor="middle">P0 read 0 (next 1)  •  P1 read 0..2 (next 3)  •  P2 read 0..3 (next 4)</text>
+  <text x="630" y="454" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#fef3c7" text-anchor="middle">✓ Can even rewind/replay without affecting Group-A!</text>
+
+
+  <!-- Center Isolation Badge -->
+  <rect x="384" y="330" width="72" height="28" rx="14" fill="#1e293b" stroke="#60a5fa" stroke-width="1.3"/>
+  <text x="420" y="348" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#93c5fd" text-anchor="middle">ISOLATED</text>
+
+  <!-- Footer -->
+  <rect x="20" y="496" width="800" height="30" rx="6" fill="#262626" stroke="#404040" stroke-width="1"/>
+  <text x="420" y="515" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#e5e7eb" text-anchor="middle">
+    <tspan font-weight="700" fill="#93c5fd">In Short:</tspan> Offsets are committed <tspan font-weight="700" fill="#86efac">per partition PER CONSUMER GROUP</tspan> — multiple groups read the same data independently
+  </text>
+</svg>

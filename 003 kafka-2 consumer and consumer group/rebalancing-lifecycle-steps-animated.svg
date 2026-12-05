@@ -1,0 +1,111 @@
+<svg viewBox="0 0 840 330" width="840" height="330" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-gray" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#9ca3af" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="840" height="330" fill="#1e1e1e"/>
+
+  <!-- Header -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <text x="420" y="25" font-size="16" font-weight="700" fill="#f3f4f6" text-anchor="middle">What Happens During a Rebalance? (5-Step Lifecycle)</text>
+    <text x="420" y="42" font-size="11.5" fill="#9ca3af" text-anchor="middle">In classic eager rebalancing, consumption briefly PAUSES ("Stop the World") while partitions are revoked &amp; reassigned</text>
+  </g>
+
+  <!-- 5 Step Boxes -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">
+    <!-- Step 1: Detect Change -->
+    <rect x="24" y="66" width="142" height="122" rx="7" fill="#1e1e1e" stroke="#60a5fa" stroke-width="1.5">
+      <animate attributeName="fill" values="#1e1e1e;#172b4d;#1e1e1e" keyTimes="0;0.14;0.30;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="95" cy="86" r="11" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1"/>
+    <text x="95" y="90" font-size="11" font-weight="700" fill="#dbeafe">1</text>
+    <text x="95" y="112" font-size="12" font-weight="700" fill="#93c5fd">Detect Change</text>
+    <text x="95" y="132" font-size="10" fill="#cbd5e1">Coordinator detects</text>
+    <text x="95" y="146" font-size="10" fill="#cbd5e1">join / leave / crash</text>
+    <text x="95" y="160" font-size="10" fill="#cbd5e1">or new partition</text>
+
+    <line x1="166" y1="127" x2="184" y2="127" stroke="#9ca3af" stroke-width="1.4" marker-end="url(#arr-gray)"/>
+
+    <!-- Step 2: Stop the World -->
+    <rect x="188" y="66" width="142" height="122" rx="7" fill="#1e1e1e" stroke="#ef4444" stroke-width="1.5">
+      <animate attributeName="fill" values="#1e1e1e;#3b1515;#3b1515;#1e1e1e" keyTimes="0;0.24;0.42;0.54;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="259" cy="86" r="11" fill="#7f1d1d" stroke="#f87171" stroke-width="1"/>
+    <text x="259" y="90" font-size="11" font-weight="700" fill="#fecaca">2</text>
+    <text x="259" y="112" font-size="12" font-weight="700" fill="#fca5a5">Stop the World</text>
+    <text x="259" y="132" font-size="10" fill="#cbd5e1">Consumers PAUSE</text>
+    <text x="259" y="146" font-size="10" fill="#cbd5e1">fetching &amp; commit</text>
+    <text x="259" y="160" font-size="10" fill="#cbd5e1">in-flight offsets</text>
+
+    <line x1="330" y1="127" x2="348" y2="127" stroke="#9ca3af" stroke-width="1.4" marker-end="url(#arr-gray)"/>
+
+    <!-- Step 3: Revoke Partitions -->
+    <rect x="352" y="66" width="142" height="122" rx="7" fill="#1e1e1e" stroke="#fbbf24" stroke-width="1.5">
+      <animate attributeName="fill" values="#1e1e1e;#3b2a10;#1e1e1e" keyTimes="0;0.48;0.64;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="423" cy="86" r="11" fill="#78350f" stroke="#fbbf24" stroke-width="1"/>
+    <text x="423" y="90" font-size="11" font-weight="700" fill="#fef3c7">3</text>
+    <text x="423" y="112" font-size="12" font-weight="700" fill="#fde68a">Revoke</text>
+    <text x="423" y="132" font-size="10" fill="#cbd5e1">Coordinator revokes</text>
+    <text x="423" y="146" font-size="10" fill="#cbd5e1">&amp; consumers release</text>
+    <text x="423" y="160" font-size="10" fill="#cbd5e1">old partitions</text>
+
+    <line x1="494" y1="127" x2="512" y2="127" stroke="#9ca3af" stroke-width="1.4" marker-end="url(#arr-gray)"/>
+
+    <!-- Step 4: Re-assign Partitions -->
+    <rect x="516" y="66" width="142" height="122" rx="7" fill="#1e1e1e" stroke="#c084fc" stroke-width="1.5">
+      <animate attributeName="fill" values="#1e1e1e;#341a4d;#1e1e1e" keyTimes="0;0.66;0.82;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="587" cy="86" r="11" fill="#581c87" stroke="#c084fc" stroke-width="1"/>
+    <text x="587" y="90" font-size="11" font-weight="700" fill="#f3e8ff">4</text>
+    <text x="587" y="112" font-size="12" font-weight="700" fill="#d8b4fe">Re-assign</text>
+    <text x="587" y="132" font-size="10" fill="#cbd5e1">New partition map</text>
+    <text x="587" y="146" font-size="10" fill="#cbd5e1">computed &amp; sent</text>
+    <text x="587" y="160" font-size="10" fill="#cbd5e1">via Assign message</text>
+
+    <line x1="658" y1="127" x2="676" y2="127" stroke="#9ca3af" stroke-width="1.4" marker-end="url(#arr-gray)"/>
+
+    <!-- Step 5: Resume -->
+    <rect x="680" y="66" width="136" height="122" rx="7" fill="#1e1e1e" stroke="#4ade80" stroke-width="1.5">
+      <animate attributeName="fill" values="#1e1e1e;#144225;#1e1e1e" keyTimes="0;0.86;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="748" cy="86" r="11" fill="#14532d" stroke="#4ade80" stroke-width="1"/>
+    <text x="748" y="90" font-size="11" font-weight="700" fill="#bbf7d0">5</text>
+    <text x="748" y="112" font-size="12" font-weight="700" fill="#86efac">Resume</text>
+    <text x="748" y="132" font-size="10" fill="#cbd5e1">Consumers fetch</text>
+    <text x="748" y="146" font-size="10" fill="#cbd5e1">committed offsets &amp;</text>
+    <text x="748" y="160" font-size="10" fill="#cbd5e1">resume reading!</text>
+  </g>
+
+  <!-- Animated Progress Cursor gliding across Steps 1 -> 5 -->
+  <circle cx="95" cy="198" r="6" fill="#60a5fa">
+    <animate attributeName="cx" values="95;259;423;587;748;748" keyTimes="0;0.24;0.48;0.68;0.88;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#60a5fa;#ef4444;#fbbf24;#c084fc;#4ade80;#4ade80" keyTimes="0;0.24;0.48;0.68;0.88;1" dur="8s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Pause Window Indicator Bar -->
+  <rect x="188" y="210" width="470" height="30" rx="5" fill="#311a1a" stroke="#ef4444" stroke-width="1.2">
+    <animate attributeName="opacity" values="0.35;0.35;1;1;0.35;0.35" keyTimes="0;0.20;0.26;0.78;0.84;1" dur="8s" repeatCount="indefinite"/>
+  </rect>
+  <text x="423" y="229" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#fecaca" text-anchor="middle">
+    ⏸ CONSUMPTION PAUSED (Steps 2–4) — Causes brief processing lag during rebalance
+  </text>
+
+  <!-- Resume green badge on right -->
+  <rect x="680" y="210" width="136" height="30" rx="5" fill="#143620" stroke="#4ade80" stroke-width="1.2">
+    <animate attributeName="opacity" values="0.35;0.35;1;1;0.35" keyTimes="0;0.80;0.86;0.96;1" dur="8s" repeatCount="indefinite"/>
+  </rect>
+  <text x="748" y="229" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#bbf7d0" text-anchor="middle">▶ READING ACTIVE</text>
+
+  <!-- Footer Tips -->
+  <rect x="24" y="256" width="792" height="56" rx="6" fill="#262626" stroke="#404040" stroke-width="1"/>
+  <text x="420" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#e5e7eb" text-anchor="middle">
+    <tspan font-weight="700" fill="#fde68a">Best Practices:</tspan> Set <tspan font-family="Consolas, monospace" fill="#93c5fd">group.instance.id</tspan> (static membership) to avoid unnecessary rebalances on short restarts
+  </text>
+  <text x="420" y="298" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">
+    Tune <tspan font-family="Consolas, monospace" fill="#86efac">session.timeout.ms</tspan> &amp; <tspan font-family="Consolas, monospace" fill="#86efac">heartbeat.interval.ms</tspan>  •  Commit offsets cleanly before revoke to prevent duplicates
+  </text>
+</svg>
