@@ -44,6 +44,8 @@ Result:
 
 This is **DATA INCONSISTENCY** and has more impact than Scenario 1.
 
+![Dual Write Problem Animated](images/00-dual-write-problem-animated.svg)
+
 ###  This problem is known as the **DUAL WRITE problem**.
 
 ---
@@ -75,36 +77,35 @@ This might look correct at first glance, but the loophole is: **what if the Kafk
 
 Timeline:
 
-```
-10:00  DB write -> success
-10:05  kafkaTemplate.send() -> message sent to Kafka broker
-10:06  Kafka broker receives message -> WRITES to partition
-10:07  Kafka broker sends ACK back to your app
-10:08  NETWORK ISSUE -> ACK packet lost in transit
-10:09  Our app: "I never got ACK -> must have failed"
-10:10  throw RuntimeException -> @Transactional rolls back DB
-```
+| Time | What happens |
+|---|---|
+| 10:00 | DB write → success |
+| 10:05 | `kafkaTemplate.send()` → message sent to Kafka broker |
+| 10:06 | Kafka broker receives message → WRITES to partition |
+| 10:07 | Kafka broker sends ACK back to your app |
+| 10:08 | NETWORK ISSUE → ACK packet lost in transit |
+| 10:09 | Our app: "I never got ACK → must have failed" |
+| 10:10 | throw RuntimeException → `@Transactional` rolls back DB |
 
 Result:
 
-```
-DB:    Order DOES NOT exist   (rolled back)
-Kafka: Order event EXISTS
-```
+| System | State |
+|---|---|
+| DB | Order DOES NOT exist (rolled back) |
+| Kafka | Order event EXISTS |
+
+![ACK Lost Timeline Animated](images/00-ack-lost-timeline-animated.svg)
 
 Still inconsistent — just flipped.
 
 ### Attempt 2: 2PC (Two Phase Commit)
 
-![@Transactional + manual rollback vs 2PC coordinator flow](images/01-2pc-diagram.png)
+The coordinator runs two phases against every participant:
 
-```
-Coordinator
-  -> Phase1: PREPARE  -> DB:    Yes Ready
-  -> Phase1: PREPARE  -> Kafka: Yes Ready
-  -> Phase2: COMMIT   -> DB:    COMMITTED
-  -> Phase2: COMMIT   -> Kafka: COMMITTED
-```
+1. **Phase 1: PREPARE** → DB: Yes Ready · Kafka: Yes Ready
+2. **Phase 2: COMMIT** → DB: COMMITTED · Kafka: COMMITTED
+
+![2PC Animated](images/01-2pc-animated.svg)
 
 This might look like a solution, but for 2PC to work, **all participants need to understand the protocol** — and **Kafka does not support 2PC**.
 
@@ -130,7 +131,9 @@ public void createOrder(OrderRequest request) {
 }
 ```
 
-![Outbox pattern flow: write Order + Outbox row in one DB transaction, separate process reads Outbox table and publishes to Kafka](images/02-outbox-pattern-flow.png)
+![Outbox Pattern Flow Animated](images/02-outbox-pattern-flow-animated.svg)
+
+A separate process reads the Outbox table and publishes to Kafka. After successful publishing, it marks the row as "PUBLISHED" or deletes it.
 
 Both writes (`orders` table + `outbox_events` table) are now just two tables in the **same database** — so they *can* be part of one local DB transaction. No Kafka publish happens inside this transaction at all.
 
@@ -167,7 +170,9 @@ Here you can give any name to table but we generally give `Outbox` and also two 
 
 ## Approach 1: Polling
 
-![A separate scheduled process polls the Outbox table and publishes to Kafka](images/03-polling-diagram.png)
+![Polling Animated](images/03-polling-animated.svg)
+
+The poller polls this table regularly and looks for unpublished events, then publishes them to Kafka.
 
 **OrderController.java**
 
@@ -397,27 +402,8 @@ This scheduler is just one example of a poller — you could also have a complet
 
    *Added by Claude — not in original notes, since both terms are named but not explained:*
 
-   ```
-   SELECT ... FOR UPDATE SKIP LOCKED:
-     A SQL row-locking clause. When Poller-A runs this query, it locks the
-     rows it selects. If Poller-B runs the same query at the same time,
-     SKIP LOCKED tells it to simply skip any row that's already locked by
-     Poller-A, instead of blocking/waiting on it. Net effect: two pollers
-     running concurrently will grab DIFFERENT rows instead of both grabbing
-     (and later double-publishing) the same row.
-
-   ShedLock:
-     A small Java/Spring library that provides a distributed lock backed by
-     a DB table (or Redis/ZooKeeper/etc.). You annotate a @Scheduled method
-     with @SchedulerLock(name = "outboxPoller"), and ShedLock guarantees that
-     even if the same scheduled job is running on 5 instances of your app,
-     only ONE instance actually executes it at a time. This is a stronger
-     guarantee than SELECT ... FOR UPDATE SKIP LOCKED (which still lets
-     multiple pollers run concurrently on different rows, risking
-     out-of-order publishes) — ShedLock instead makes sure only a single
-     poller instance is active at all, which is what fully preserves
-     ordering across a multi-instance deployment.
-   ```
+   - **`SELECT ... FOR UPDATE SKIP LOCKED`:** A SQL row-locking clause. When Poller-A runs this query, it locks the rows it selects. If Poller-B runs the same query at the same time, `SKIP LOCKED` tells it to simply skip any row that's already locked by Poller-A, instead of blocking/waiting on it. Net effect: two pollers running concurrently will grab DIFFERENT rows instead of both grabbing (and later double-publishing) the same row.
+   - **ShedLock:** A small Java/Spring library that provides a distributed lock backed by a DB table (or Redis/ZooKeeper/etc.). You annotate a `@Scheduled` method with `@SchedulerLock(name = "outboxPoller")`, and ShedLock guarantees that even if the same scheduled job is running on 5 instances of your app, only ONE instance actually executes it at a time. This is a stronger guarantee than `SELECT ... FOR UPDATE SKIP LOCKED` (which still lets multiple pollers run concurrently on different rows, risking out-of-order publishes) — ShedLock instead makes sure only a single poller instance is active at all, which is what fully preserves ordering across a multi-instance deployment.
 
 2. **Polling Gap**: event created at 10:00:00 but poll runs at 10:00:02 -> 2 sec delay.
 
@@ -445,21 +431,7 @@ Introduced in **PostgreSQL 10**, a publication is a **server-side object** that 
 
 Think of it as a **filter + selector** sitting on top of the WAL (Write-Ahead Log). When a transaction commits, PostgreSQL's logical decoding layer reads the WAL, checks every changed row against all active publications, and streams the matching changes to connected subscribers.
 
-```
-[Transaction commits]
-        │
-        ▼
-  WAL (Write-Ahead Log)
-        │
-        ▼
-  Logical Decoding Layer
-        │  checks: "is this table/row in any publication?"
-        ▼
-  Publication  ──────────────────► Replication Slot
-                                          │
-                                          ▼
-                                    Subscriber (pulls data)
-```
+![Publication Pipeline Animated](images/07-publication-pipeline-animated.svg)
 
 ---
 
@@ -681,21 +653,7 @@ FROM pg_replication_slots;
 
 In the CDC/outbox pattern:
 
-```
-Postgres WAL
-    │
-    ▼
-Publication  (e.g. FOR TABLE outbox_events)
-    │
-    ▼
-Logical Replication Slot  (created by Debezium)
-    │
-    ▼
-Debezium Postgres Connector  (reads slot via pgoutput plugin)
-    │
-    ▼
-Kafka Topic  (one topic per table by default)
-```
+![Debezium Pipeline Animated](images/08-debezium-pipeline-animated.svg)
 
 Debezium uses PostgreSQL's built-in `pgoutput` logical decoding plugin (since PostgreSQL 10) — it doesn't need any extra extensions. It creates a replication slot + subscribes to the publication, then translates WAL row changes into structured Kafka events.
 
@@ -721,14 +679,12 @@ CREATE PUBLICATION dbz_publication FOR ALL TABLES;
 
 Another, more scalable solution: **CDC (Change Data Capture)**.
 
-```
-CDC (Change Data Capture)(Technique)
-    -> Debezium (Tool which implements CDC)
-```
+- **CDC (Change Data Capture)** — the technique
+- **Debezium** — the tool which implements CDC
 
 **CDC**: don't ask the Database for changes — the database will tell you.
 
-![Postgres writes to its WAL file before updating the table; CDC tools read from the WAL, not from polling the table](images/04-postgres-wal-diagram.png)
+![Postgres WAL Animated](images/04-postgres-wal-animated.svg)
 
 **WAL (Write-Ahead Logging):** before INSERT/UPDATE/DELETE, the WAL file is written and flushed to disk first. Then the table gets updated. This helps Postgres in case of recovery.
 
@@ -750,15 +706,10 @@ ALTER SYSTEM SET wal_level = 'logical';
 
 Need to change from `Replica` to `Logical` for CDC to work.
 
-```
-Replica: WAL data is stored in binary form only
-  e.g. "page5, offset 120 -> changed from X to Y"
-  This is of no use for CDC — CDC needs more info like which table, column, etc.
-
-Logical: WAL data is still binary form + extra metadata for decoding
-  e.g. "Table = order, Row id = 1, Column 'Amount' changed from 100 to 200"
-  Now CDC can publish the event properly.
-```
+| `wal_level` | What the WAL stores | Example | Useful for CDC? |
+|---|---|---|---|
+| **Replica** | Binary form only | "page5, offset 120 → changed from X to Y" | No — CDC needs more info like which table, column, etc. |
+| **Logical** | Binary form + extra metadata for decoding | "Table = order, Row id = 1, Column 'Amount' changed from 100 to 200" | Yes — now CDC can publish the event properly |
 
 **Step2: Create our DB**
 
@@ -796,17 +747,17 @@ CREATE PUBLICATION cdc_publication FOR TABLE public.outbox_events;
 
 Now PostgreSQL knows:
 
-```
-INSERT into orders         -> NOT in publication -> skip
-INSERT into outbox_events  -> IN publication     -> stream it
-UPDATE users                -> NOT in publication -> skip
-```
+| Change | In publication? | Action |
+|---|---|---|
+| INSERT into `orders` | NOT in publication | skip |
+| INSERT into `outbox_events` | IN publication | stream it |
+| UPDATE `users` | NOT in publication | skip |
 
 **Step5: Download the CDC tool (Debezium Postgres plugin) and add it to Kafka Connect**
 
 Kafka connect is a connector ,it helps to connect to DB ,all it needs is Plugin.So we add Debezium Postgres plugin.
 
-![Kafka Connect (with Debezium Postgres plugin) sits alongside the Brokers/Controllers and connects to Postgres DB](images/05-kafka-connect-cluster-architecture.png)
+![Kafka Connect Architecture Animated](images/05-kafka-connect-architecture-animated.svg)
 
 Download Debezium Postgres plugin: `debezium-connector-postgres-3.5.0.Final-plugin.tar.gz` from `https://repo1.maven.org/maven2/io/debezium/debezium-connector-postgres/3.5.0.Final/`
 
@@ -882,12 +833,13 @@ transforms.outbox.route.topic.replacement=${routedByValue}-events
 
 **Start everything:**
 
-```
 Start:
-  - Controller
-  - Broker
-  - Kafka Connect:
 
+- Controller
+- Broker
+- Kafka Connect:
+
+```bash
 bin/connect-standalone.sh config/connect-standalone.properties config/debezium-postgres-connector.properties
 ```
 
@@ -901,11 +853,23 @@ VALUES ('evt-005', 'Order', 'ORD-055', 'ORDER_CREATED',
         '{"orderId":"ORD-055","customerId":"CUST-001","amount":299.99}');
 ```
 
-![Inserting a row into outbox_events and seeing it show up in the Kafka log for topic order-events](images/06-demo-outbox-to-kafka.png)
+![Demo Outbox to Kafka Animated](images/06-demo-outbox-to-kafka-animated.svg)
+
+**PUBLISHED TO KAFKA in topic "order-events"** — output of the dump-log command:
+
+```text
+% bin/kafka-dump-log.sh --deep-iteration --print-data-log     --files /tmp/broker1-logs/order-events-0/00000000000000000000.log
+Dumping /tmp/broker1-logs/order-events-0/00000000000000000000.log
+Log starting offset: 0
+baseOffset: 0 lastOffset: 0 count: 1 baseSequence: -1 lastSequence: -1 producerId: -1 producerEpoch: -1 partitionLeaderEpoch: 0 isTransactional: false isControl: false deleteHorizonMs: OptionalLong.empty position: 0 CreateTime: 1777473454277 size: 163 magic: 2 compresscodec: none crc: 213752922 isvalid: true
+| offset: 0 CreateTime: 1777473454277 keySize: 9 valueSize: 73 sequence: -1 headerKeys: [id] key: "ORD-055" payload: "{\"orderId\":\"ORD-055\",\"customerId\":\"CUST-001\",\"amount\":299.99}"
+```
 
 This row gets **published to Kafka** in topic `"order-events"` — visible via `bin/kafka-dump-log.sh --deep-iteration --print-data-log`, showing the payload landing in the Kafka log file, keyed by `ORD-055`.
 
 So Db is acting as producer too.
+
+
 ---
 
 ## Added by Claude
